@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="300" viewBox="0 0 850 300" role="img" aria-label="terminal: whoami">
+  <defs>
+    <style>
+      text { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace; font-size: 14px; }
+      .title { font-size: 12px; fill: #8a8fa8; letter-spacing: 1px; }
+    </style>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/><stop offset=".5" stop-color="#b026ff"/><stop offset="1" stop-color="#ff2a55"/>
+    </linearGradient>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000" opacity=".22"/>
+    </pattern>
+    <clipPath id="l0"><rect x="24" y="52" width="0" height="23"><animate attributeName="width" values="138.4;146.8;155.2;163.6;172.0;180.4;188.8" begin="0.85s" dur="0.49s" calcMode="discrete" fill="freeze"/></rect></clipPath><clipPath id="l1"><rect x="24" y="75" width="0" height="23"><set attributeName="width" to="850" begin="1.46s" fill="freeze"/></rect></clipPath><clipPath id="l2"><rect x="24" y="98" width="0" height="23"><animate attributeName="width" values="138.4;146.8;155.2;163.6;172.0;180.4;188.8;197.2;205.6;214.0;222.4;230.8;239.2;247.6" begin="1.81s" dur="0.98s" calcMode="discrete" fill="freeze"/></rect></clipPath><clipPath id="l3"><rect x="24" y="121" width="0" height="23"><set attributeName="width" to="850" begin="2.91s" fill="freeze"/></rect></clipPath><clipPath id="l4"><rect x="24" y="144" width="0" height="23"><set attributeName="width" to="850" begin="3.03s" fill="freeze"/></rect></clipPath><clipPath id="l5"><rect x="24" y="167" width="0" height="23"><set attributeName="width" to="850" begin="3.15s" fill="freeze"/></rect></clipPath><clipPath id="l6"><rect x="24" y="190" width="0" height="23"><animate attributeName="width" values="138.4;146.8;155.2;163.6;172.0;180.4;188.8;197.2;205.6;214.0;222.4;230.8;239.2;247.6;256.0" begin="3.50s" dur="1.05s" calcMode="discrete" fill="freeze"/></rect></clipPath><clipPath id="l7"><rect x="24" y="213" width="0" height="23"><set attributeName="width" to="850" begin="4.67s" fill="freeze"/></rect></clipPath><clipPath id="l8"><rect x="24" y="236" width="0" height="23"><set attributeName="width" to="850" begin="4.79s" fill="freeze"/></rect></clipPath>
+  </defs>
+  <rect x=".5" y=".5" width="849" height="299" rx="10" fill="#0a0a10" stroke="url(#edge)" stroke-opacity=".45"/>
+  <path d="M1 34H849" stroke="#1d1d2b"/>
+  <rect x="1" y="1" width="848" height="33" rx="9" fill="#0e0e17"/>
+  <circle cx="22" cy="17.5" r="5.5" fill="#ff2a55"/>
+  <circle cx="41" cy="17.5" r="5.5" fill="#b026ff"/>
+  <circle cx="60" cy="17.5" r="5.5" fill="#00e5ff"/>
+  <text class="title" x="425.0" y="22" text-anchor="middle">cyberone@sec: ~ — zsh</text>
+    <text x="26" y="66" textLength="184.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l0)"><tspan fill="#00e5ff">cyberone</tspan><tspan fill="#8a8fa8">@</tspan><tspan fill="#b026ff">sec</tspan><tspan fill="#8a8fa8">:~$ </tspan><tspan fill="#e6fbff">whoami</tspan></text>
+  <text x="26" y="89" textLength="394.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l1)"><tspan fill="#e6fbff">CyberOneFR</tspan><tspan fill="#8a8fa8"> — cybersecurity student &amp; CTF player</tspan></text>
+  <text x="26" y="112" textLength="243.6" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l2)"><tspan fill="#00e5ff">cyberone</tspan><tspan fill="#8a8fa8">@</tspan><tspan fill="#b026ff">sec</tspan><tspan fill="#8a8fa8">:~$ </tspan><tspan fill="#e6fbff">cat focus.txt</tspan></text>
+  <text x="26" y="135" textLength="268.8" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l3)"><tspan fill="#00e5ff">[+] </tspan><tspan fill="#e6fbff">Offensive security &amp; pentest</tspan></text>
+  <text x="26" y="158" textLength="378.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l4)"><tspan fill="#00e5ff">[+] </tspan><tspan fill="#e6fbff">Reverse engineering &amp; binary exploitation</tspan></text>
+  <text x="26" y="181" textLength="319.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l5)"><tspan fill="#00e5ff">[+] </tspan><tspan fill="#e6fbff">Linux internals &amp; system hardening</tspan></text>
+  <text x="26" y="204" textLength="252.0" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l6)"><tspan fill="#00e5ff">cyberone</tspan><tspan fill="#8a8fa8">@</tspan><tspan fill="#b026ff">sec</tspan><tspan fill="#8a8fa8">:~$ </tspan><tspan fill="#e6fbff">./status --now</tspan></text>
+  <text x="26" y="227" textLength="361.2" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l7)"><tspan fill="#b026ff">[*] </tspan><tspan fill="#8a8fa8">learning  </tspan><tspan fill="#e6fbff">heap exploitation, AD attacks</tspan></text>
+  <text x="26" y="250" textLength="386.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" clip-path="url(#l8)"><tspan fill="#ff2a55">[!] </tspan><tspan fill="#8a8fa8">open to  </tspan><tspan fill="#e6fbff">internships · CTF teams · collabs</tspan></text>
+  <text x="26" y="273" textLength="134.4" lengthAdjust="spacingAndGlyphs" xml:space="preserve" opacity="0"><set attributeName="opacity" to="1" begin="5.14s" fill="freeze"/><tspan fill="#00e5ff">cyberone</tspan><tspan fill="#8a8fa8">@</tspan><tspan fill="#b026ff">sec</tspan><tspan fill="#8a8fa8">:~$ </tspan></text>
+  <rect x="161.4" y="261" width="8.4" height="16" fill="#00e5ff" opacity="0"><animate attributeName="opacity" values="1;0" dur="1s" begin="5.14s" repeatCount="indefinite" calcMode="discrete"/></rect>
+  <rect x="1" y="35" width="848" height="264" rx="9" fill="url(#scanlines)" pointer-events="none"/>
+</svg>

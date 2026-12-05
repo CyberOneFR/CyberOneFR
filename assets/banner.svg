@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="230" viewBox="0 0 850 230" role="img" aria-label="CyberOneFR">
+  <defs>
+    <style>
+      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace; }
+      .title { font-size: 62px; font-weight: 800; letter-spacing: 10px; }
+      .sub { font-size: 15px; letter-spacing: 2px; }
+      .hud { font-size: 10px; letter-spacing: 2px; fill: #00e5ff; opacity: .55; }
+
+      /* glitch : deux calques décalés qui n'apparaissent que brièvement */
+      .g-red  { fill: #ff2a55; opacity: 0; animation: glitchR 6s infinite steps(1); }
+      .g-cyan { fill: #00e5ff; opacity: 0; animation: glitchC 6s infinite steps(1); }
+      @keyframes glitchR {
+        0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
+        89% { opacity: .85; transform: translate(-4px, 1px); }
+        91% { opacity: .85; transform: translate(3px, -1px); }
+        93% { opacity: 0; }
+        95% { opacity: .7; transform: translate(-2px, 0); }
+        96% { opacity: 0; }
+      }
+      @keyframes glitchC {
+        0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
+        89% { opacity: .85; transform: translate(4px, -1px); }
+        91% { opacity: .85; transform: translate(-3px, 1px); }
+        93% { opacity: 0; }
+        95% { opacity: .7; transform: translate(2px, 0); }
+        96% { opacity: 0; }
+      }
+      .main { animation: flicker 6s infinite; }
+      @keyframes flicker {
+        0%, 88%, 100% { opacity: 1; }
+        89% { opacity: .75; } 90% { opacity: 1; } 95% { opacity: .85; } 96% { opacity: 1; }
+      }
+
+      /* barre de balayage verticale */
+      .scan { animation: scan 5s linear infinite; }
+      @keyframes scan { from { transform: translateY(-60px); } to { transform: translateY(240px); } }
+
+      .blink { animation: blink 1.2s infinite steps(1); }
+      @keyframes blink { 50% { opacity: 0; } }
+
+      .sub-in { opacity: 0; animation: fadein .8s ease-out .6s forwards; }
+      @keyframes fadein { to { opacity: 1; } }
+    </style>
+
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#00e5ff" stroke-width=".5" opacity=".07"/>
+    </pattern>
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000" opacity=".28"/>
+    </pattern>
+    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#14062a" stop-opacity=".9"/>
+      <stop offset="60%" stop-color="#07070c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#00e5ff" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00e5ff"/>
+      <stop offset=".5" stop-color="#b026ff"/>
+      <stop offset="1" stop-color="#ff2a55"/>
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b1"/>
+      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b2"/>
+      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="softglow" x="-10%" y="-100%" width="120%" height="300%">
+      <feGaussianBlur stdDeviation="2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="frame"><rect width="850" height="230" rx="10"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <rect width="850" height="230" fill="#07070c"/>
+    <rect width="850" height="230" fill="url(#vignette)"/>
+    <rect width="850" height="230" fill="url(#grid)"/>
+    <rect class="scan" width="850" height="60" fill="url(#scanGrad)"/>
+
+    <!-- HUD -->
+    <g stroke="#00e5ff" stroke-width="1.5" fill="none" opacity=".7">
+      <path d="M16 36V16H36"/>
+      <path d="M814 16H834V36"/>
+      <path d="M16 194V214H36"/>
+      <path d="M834 194V214H814"/>
+    </g>
+    <text class="mono hud" x="46" y="28">[ SYS::ONLINE ]</text>
+    <circle class="blink" cx="40" cy="25" r="2.5" fill="#ff2a55"/>
+    <text class="mono hud" x="804" y="28" text-anchor="end">43 79 62 65 72 4F 6E 65</text>
+    <text class="mono hud" x="46" y="210">SEC_LVL ▮▮▮▮▯</text>
+    <text class="mono hud" x="804" y="210" text-anchor="end">FR // 0x0F</text>
+
+    <!-- Titre -->
+    <g class="mono title" text-anchor="middle">
+      <text class="g-red"  x="425" y="122">CYBERONEFR</text>
+      <text class="g-cyan" x="425" y="122">CYBERONEFR</text>
+      <text class="main" x="425" y="122" fill="#e6fbff" filter="url(#glow)" style="fill:#e6fbff">CYBERONEFR</text>
+    </g>
+
+    <!-- Ligne néon -->
+    <rect x="275" y="140" width="300" height="2" fill="url(#edge)" filter="url(#softglow)"/>
+
+    <!-- Sous-titre -->
+    <g class="sub-in">
+      <text class="mono sub" x="425" y="172" text-anchor="middle" fill="#8a8fa8">
+        <tspan fill="#b026ff">&gt;</tspan> offensive security <tspan fill="#ff2a55">·</tspan> reverse engineering <tspan fill="#ff2a55">·</tspan> ctf<tspan class="blink" fill="#00e5ff">_</tspan>
+      </text>
+    </g>
+
+    <rect width="850" height="230" fill="url(#scanlines)"/>
+    <rect x=".5" y=".5" width="849" height="229" rx="10" fill="none" stroke="url(#edge)" stroke-opacity=".45"/>
+  </g>
+</svg>
