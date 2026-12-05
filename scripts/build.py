@@ -137,6 +137,12 @@ def header(num, title):
 
 
 # ── Focus : offensif ∩ reverse = binary exploitation ───────────────────────
+OFFENSIVE_TARGETS = [
+    ("ESCALATE", ["Privesc", "Kernel", "Sandbox escape"]),
+    ("MEMORY", ["Stack", "Heap"]),
+    ("TECHNIQUE", ["ROP", "BROP", "Race condition"]),
+    ("CRAFT", ["Manual shellcoding"]),
+]
 REVERSE_TARGETS = [
     ("FORMAT", ["ELF", "PE", "APK"]),
     ("ARCH", ["x86-64", "ARM", "MIPS"]),
@@ -145,12 +151,14 @@ REVERSE_TARGETS = [
 
 
 def focus():
-    W, H, PH = 850, 194, 168
-    L, R = (0, 300), (330, 850)
+    rows = max(len(OFFENSIVE_TARGETS), len(REVERSE_TARGETS))
+    PH = 64 + rows * 30 + 14
+    W, H = 850, PH + 26
+    L, R = (0, 413), (437, 850)
 
-    def targets(x0):
+    def targets(x0, groups, color):
         out = []
-        for r, (label, items) in enumerate(REVERSE_TARGETS):
+        for r, (label, items) in enumerate(groups):
             y = 64 + r * 30
             out.append(f'<text x="{x0 + 26}" y="{y + 16}" font-size="10" fill="{DIM}" letter-spacing="2">{label}</text>')
             x = x0 + 104
@@ -158,12 +166,12 @@ def focus():
                 w = round(len(it) * 7.6 + 22)
                 shape = [(x, y), (x + w - 7, y), (x + w, y + 7), (x + w, y + 23), (x + 7, y + 23), (x, y + 16)]
                 out.append(f'<polygon points="{pts(shape)}" fill="{BG}" stroke="{LINE}"/>')
-                out.append(f'<polygon points="{pts([(x, y), (x + 4, y), (x + 4, y + 20), (x, y + 16)])}" fill="{CYAN}"/>')
+                out.append(f'<polygon points="{pts([(x, y), (x + 4, y), (x + 4, y + 20), (x, y + 16)])}" fill="{color}"/>')
                 out.append(f'<text x="{x + 13}" y="{y + 16}" font-size="12" font-weight="700" fill="{TXT}">{it}</text>')
                 x += w + 8
         return "\n  ".join(out)
 
-    def panel(x0, x1, color, name, idx, item, chamfer_left):
+    def panel(x0, x1, color, name, idx, groups, chamfer_left):
         if chamfer_left:
             shape = [(x0 + 18, 0), (x1, 0), (x1, PH), (x0, PH), (x0, 18)]
             bar = [(x0 + 18, 0), (x1, 0), (x1, 5), (x0 + 13, 5)]
@@ -175,17 +183,20 @@ def focus():
   <text x="{x0 + 26}" y="38" font-size="13" font-weight="700" fill="{color}" letter-spacing="3">{name}</text>
   <text x="{x1 - 22}" y="38" font-size="10" fill="{DIM}" text-anchor="end">{idx}</text>
   <path d="M{x0 + 26},52 H{x1 - 22}" stroke="{LINE}"/>
-  {item}'''
+  {targets(x0, groups, color)}'''
 
-    privesc = (f'<rect x="26" y="76" width="8" height="8" fill="{RED}"/>'
-               f'<text x="46" y="85" font-size="16" fill="{TXT}">Privilege escalation</text>')
-    bridge = [(162, 152), (480, 152), (468, 190), (150, 190)]
-    body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", privesc, True)}
-  {panel(*R, CYAN, "REVERSE", "0x02", targets(R[0]), False)}
+    by = PH - 16
+    bridge = [(272, by), (590, by), (578, by + 38), (260, by + 38)]
+    body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", OFFENSIVE_TARGETS, True)}
+  {panel(*R, CYAN, "REVERSE", "0x02", REVERSE_TARGETS, False)}
   <polygon points="{pts(bridge)}" fill="{VIO}"/>
-  <text x="315" y="176" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
-    rev = "; ".join(f"{k}: {', '.join(v)}" for k, v in REVERSE_TARGETS)
-    return svg(W, H, body, f"Focus: Offensive (privilege escalation), Reverse ({rev}), both: binary exploitation")
+  <text x="425" y="{by + 24}" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
+    return svg(W, H, body, focus_alt())
+
+
+def focus_alt():
+    fmt = lambda g: "; ".join(f"{k}: {', '.join(v)}" for k, v in g)
+    return f"Focus: Offensive ({fmt(OFFENSIVE_TARGETS)}), Reverse ({fmt(REVERSE_TARGETS)}), both: binary exploitation"
 
 
 # ── Loadout ────────────────────────────────────────────────────────────────
