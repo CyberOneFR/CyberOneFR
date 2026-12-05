@@ -200,11 +200,18 @@ def focus_alt():
 
 
 # ── Loadout ────────────────────────────────────────────────────────────────
+# Couleurs : cyan = reverse, rouge = offensif, violet = commun (même logique que FOCUS)
 LOADOUT = [
-    ("LANG", CYAN, ["C", "C++", "Python", "Bash"]),
-    ("DEBUG", RED, ["GDB", "Ghidra"]),
+    ("LANG", VIO, ["C", "C++", "Python", "Bash", "Perl"]),
+    ("DEBUG", CYAN, ["GDB", "Ghidra"]),
+    ("DECOMP", CYAN, ["jadx", "ilspycmd", "unluac", "unpyc"]),
+    ("EXPLOIT", RED, ["pwntools", "ROPgadget", "Z3"]),
     ("ENV", VIO, ["Linux"]),
 ]
+
+
+def loadout_alt():
+    return "Loadout: " + "; ".join(f"{g}: {', '.join(i)}" for g, _, i in LOADOUT)
 
 
 def loadout():
@@ -214,7 +221,7 @@ def loadout():
     for r, (group, color, items) in enumerate(LOADOUT):
         y = r * ROW
         out.append(f'<text x="0" y="{y + 24}" font-size="11" fill="{DIM}" letter-spacing="2">{group}</text>')
-        out.append(f'<path d="M64,{y + 19} H84" stroke="{LINE}"/>')
+        out.append(f'<path d="M82,{y + 19} H90" stroke="{LINE}"/>')
         x = 96
         for it in items:
             w = len(it) * 9 + 44
@@ -223,8 +230,7 @@ def loadout():
             out.append(f'<polygon points="{pts([(x, y), (x + 8, y), (x + 8, y + 36), (x, y + 28)])}" fill="{color}"/>')
             out.append(f'<text x="{x + 22}" y="{y + 24}" font-size="15" font-weight="700" fill="{TXT}">{it}</text>')
             x += w + 10
-    label = "Loadout: " + ", ".join(i for _, _, items in LOADOUT for i in items)
-    return svg(W, H, "\n  ".join(out), label)
+    return svg(W, H, "\n  ".join(out), loadout_alt())
 
 
 # ── Bouton Root-Me ─────────────────────────────────────────────────────────

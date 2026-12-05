@@ -14,7 +14,7 @@ I read binaries instruction by instruction, following the execution flow the way
 
 <img src="./assets/h-loadout.svg" alt="02 LOADOUT" width="100%"/>
 
-<img src="./assets/loadout.svg" alt="Loadout: C, C++, Python, Bash, GDB, Ghidra, Linux" width="100%"/>
+<img src="./assets/loadout.svg" alt="Loadout: LANG: C, C++, Python, Bash, Perl; DEBUG: GDB, Ghidra; DECOMP: jadx, ilspycmd, unluac, unpyc; EXPLOIT: pwntools, ROPgadget, Z3; ENV: Linux" width="100%"/>
 
 <br>
 

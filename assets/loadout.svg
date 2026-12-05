@@ -1,30 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="130" viewBox="0 0 850 130" role="img" aria-label="Loadout: C, C++, Python, Bash, GDB, Ghidra, Linux">
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="222" viewBox="0 0 850 222" role="img" aria-label="Loadout: LANG: C, C++, Python, Bash, Perl; DEBUG: GDB, Ghidra; DECOMP: jadx, ilspycmd, unluac, unpyc; EXPLOIT: pwntools, ROPgadget, Z3; ENV: Linux">
 <style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}</style>
 <text x="0" y="24" font-size="11" fill="#6e7390" letter-spacing="2">LANG</text>
-  <path d="M64,19 H84" stroke="#2a2a3a"/>
+  <path d="M82,19 H90" stroke="#2a2a3a"/>
   <polygon points="96,0 139,0 149,10 149,38 106,38 96,28" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="96,0 104,0 104,36 96,28" fill="#00e5ff"/>
+  <polygon points="96,0 104,0 104,36 96,28" fill="#b026ff"/>
   <text x="118" y="24" font-size="15" font-weight="700" fill="#e9edf2">C</text>
   <polygon points="159,0 220,0 230,10 230,38 169,38 159,28" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="159,0 167,0 167,36 159,28" fill="#00e5ff"/>
+  <polygon points="159,0 167,0 167,36 159,28" fill="#b026ff"/>
   <text x="181" y="24" font-size="15" font-weight="700" fill="#e9edf2">C++</text>
   <polygon points="240,0 328,0 338,10 338,38 250,38 240,28" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="240,0 248,0 248,36 240,28" fill="#00e5ff"/>
+  <polygon points="240,0 248,0 248,36 240,28" fill="#b026ff"/>
   <text x="262" y="24" font-size="15" font-weight="700" fill="#e9edf2">Python</text>
   <polygon points="348,0 418,0 428,10 428,38 358,38 348,28" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="348,0 356,0 356,36 348,28" fill="#00e5ff"/>
+  <polygon points="348,0 356,0 356,36 348,28" fill="#b026ff"/>
   <text x="370" y="24" font-size="15" font-weight="700" fill="#e9edf2">Bash</text>
+  <polygon points="438,0 508,0 518,10 518,38 448,38 438,28" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="438,0 446,0 446,36 438,28" fill="#b026ff"/>
+  <text x="460" y="24" font-size="15" font-weight="700" fill="#e9edf2">Perl</text>
   <text x="0" y="70" font-size="11" fill="#6e7390" letter-spacing="2">DEBUG</text>
-  <path d="M64,65 H84" stroke="#2a2a3a"/>
+  <path d="M82,65 H90" stroke="#2a2a3a"/>
   <polygon points="96,46 157,46 167,56 167,84 106,84 96,74" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="96,46 104,46 104,82 96,74" fill="#ff2a55"/>
+  <polygon points="96,46 104,46 104,82 96,74" fill="#00e5ff"/>
   <text x="118" y="70" font-size="15" font-weight="700" fill="#e9edf2">GDB</text>
   <polygon points="177,46 265,46 275,56 275,84 187,84 177,74" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="177,46 185,46 185,82 177,74" fill="#ff2a55"/>
+  <polygon points="177,46 185,46 185,82 177,74" fill="#00e5ff"/>
   <text x="199" y="70" font-size="15" font-weight="700" fill="#e9edf2">Ghidra</text>
-  <text x="0" y="116" font-size="11" fill="#6e7390" letter-spacing="2">ENV</text>
-  <path d="M64,111 H84" stroke="#2a2a3a"/>
-  <polygon points="96,92 175,92 185,102 185,130 106,130 96,120" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="96,92 104,92 104,128 96,120" fill="#b026ff"/>
-  <text x="118" y="116" font-size="15" font-weight="700" fill="#e9edf2">Linux</text>
+  <text x="0" y="116" font-size="11" fill="#6e7390" letter-spacing="2">DECOMP</text>
+  <path d="M82,111 H90" stroke="#2a2a3a"/>
+  <polygon points="96,92 166,92 176,102 176,130 106,130 96,120" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="96,92 104,92 104,128 96,120" fill="#00e5ff"/>
+  <text x="118" y="116" font-size="15" font-weight="700" fill="#e9edf2">jadx</text>
+  <polygon points="186,92 292,92 302,102 302,130 196,130 186,120" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="186,92 194,92 194,128 186,120" fill="#00e5ff"/>
+  <text x="208" y="116" font-size="15" font-weight="700" fill="#e9edf2">ilspycmd</text>
+  <polygon points="312,92 400,92 410,102 410,130 322,130 312,120" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="312,92 320,92 320,128 312,120" fill="#00e5ff"/>
+  <text x="334" y="116" font-size="15" font-weight="700" fill="#e9edf2">unluac</text>
+  <polygon points="420,92 499,92 509,102 509,130 430,130 420,120" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="420,92 428,92 428,128 420,120" fill="#00e5ff"/>
+  <text x="442" y="116" font-size="15" font-weight="700" fill="#e9edf2">unpyc</text>
+  <text x="0" y="162" font-size="11" fill="#6e7390" letter-spacing="2">EXPLOIT</text>
+  <path d="M82,157 H90" stroke="#2a2a3a"/>
+  <polygon points="96,138 202,138 212,148 212,176 106,176 96,166" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="96,138 104,138 104,174 96,166" fill="#ff2a55"/>
+  <text x="118" y="162" font-size="15" font-weight="700" fill="#e9edf2">pwntools</text>
+  <polygon points="222,138 337,138 347,148 347,176 232,176 222,166" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="222,138 230,138 230,174 222,166" fill="#ff2a55"/>
+  <text x="244" y="162" font-size="15" font-weight="700" fill="#e9edf2">ROPgadget</text>
+  <polygon points="357,138 409,138 419,148 419,176 367,176 357,166" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="357,138 365,138 365,174 357,166" fill="#ff2a55"/>
+  <text x="379" y="162" font-size="15" font-weight="700" fill="#e9edf2">Z3</text>
+  <text x="0" y="208" font-size="11" fill="#6e7390" letter-spacing="2">ENV</text>
+  <path d="M82,203 H90" stroke="#2a2a3a"/>
+  <polygon points="96,184 175,184 185,194 185,222 106,222 96,212" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="96,184 104,184 104,220 96,212" fill="#b026ff"/>
+  <text x="118" y="208" font-size="15" font-weight="700" fill="#e9edf2">Linux</text>
 </svg>
