@@ -1,19 +1,53 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="146" viewBox="0 0 850 146" role="img" aria-label="Focus: Offensive (privilege escalation), Reverse (ELF/PE analysis), both: binary exploitation">
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="224" viewBox="0 0 850 224" role="img" aria-label="Focus: Offensive (privilege escalation), Reverse (FORMAT: ELF, PE, APK; ARCH: x86-64, ARM, MIPS; ENGINE: Unity Mono, Unity IL2CPP, Godot; BYPASS: Nanomites, Keygen), both: binary exploitation">
 <style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}</style>
-<polygon points="18,0 410,0 410,122 0,122 0,18" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="18,0 410,0 410,5 13,5" fill="#ff2a55"/>
+<polygon points="18,0 300,0 300,198 0,198 0,18" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="18,0 300,0 300,5 13,5" fill="#ff2a55"/>
   <text x="26" y="38" font-size="13" font-weight="700" fill="#ff2a55" letter-spacing="3">OFFENSIVE</text>
-  <text x="388" y="38" font-size="10" fill="#6e7390" text-anchor="end">0x01</text>
-  <path d="M26,52 H388" stroke="#2a2a3a"/>
-  <rect x="26" y="76" width="8" height="8" fill="#ff2a55"/>
-  <text x="46" y="85" font-size="16" fill="#e9edf2">Privilege escalation</text>
-  <polygon points="440,0 850,0 850,104 832,122 440,122" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="440,0 850,0 850,5 440,5" fill="#00e5ff"/>
-  <text x="466" y="38" font-size="13" font-weight="700" fill="#00e5ff" letter-spacing="3">REVERSE</text>
+  <text x="278" y="38" font-size="10" fill="#6e7390" text-anchor="end">0x01</text>
+  <path d="M26,52 H278" stroke="#2a2a3a"/>
+  <rect x="26" y="76" width="8" height="8" fill="#ff2a55"/><text x="46" y="85" font-size="16" fill="#e9edf2">Privilege escalation</text>
+  <polygon points="330,0 850,0 850,180 832,198 330,198" fill="#11111a" stroke="#2a2a3a"/>
+  <polygon points="330,0 850,0 850,5 330,5" fill="#00e5ff"/>
+  <text x="356" y="38" font-size="13" font-weight="700" fill="#00e5ff" letter-spacing="3">REVERSE</text>
   <text x="828" y="38" font-size="10" fill="#6e7390" text-anchor="end">0x02</text>
-  <path d="M466,52 H828" stroke="#2a2a3a"/>
-  <rect x="466" y="76" width="8" height="8" fill="#00e5ff"/>
-  <text x="486" y="85" font-size="16" fill="#e9edf2">ELF / PE analysis</text>
-  <polygon points="222,104 640,104 628,142 210,142" fill="#b026ff"/>
-  <text x="425" y="128" font-size="15" font-weight="700" fill="#0b0b10" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>
+  <path d="M356,52 H828" stroke="#2a2a3a"/>
+  <text x="356" y="80" font-size="10" fill="#6e7390" letter-spacing="2">FORMAT</text>
+  <polygon points="434,64 472,64 479,71 479,87 441,87 434,80" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="434,64 438,64 438,84 434,80" fill="#00e5ff"/>
+  <text x="447" y="80" font-size="12" font-weight="700" fill="#e9edf2">ELF</text>
+  <polygon points="487,64 517,64 524,71 524,87 494,87 487,80" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="487,64 491,64 491,84 487,80" fill="#00e5ff"/>
+  <text x="500" y="80" font-size="12" font-weight="700" fill="#e9edf2">PE</text>
+  <polygon points="532,64 570,64 577,71 577,87 539,87 532,80" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="532,64 536,64 536,84 532,80" fill="#00e5ff"/>
+  <text x="545" y="80" font-size="12" font-weight="700" fill="#e9edf2">APK</text>
+  <text x="356" y="110" font-size="10" fill="#6e7390" letter-spacing="2">ARCH</text>
+  <polygon points="434,94 495,94 502,101 502,117 441,117 434,110" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="434,94 438,94 438,114 434,110" fill="#00e5ff"/>
+  <text x="447" y="110" font-size="12" font-weight="700" fill="#e9edf2">x86-64</text>
+  <polygon points="510,94 548,94 555,101 555,117 517,117 510,110" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="510,94 514,94 514,114 510,110" fill="#00e5ff"/>
+  <text x="523" y="110" font-size="12" font-weight="700" fill="#e9edf2">ARM</text>
+  <polygon points="563,94 608,94 615,101 615,117 570,117 563,110" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="563,94 567,94 567,114 563,110" fill="#00e5ff"/>
+  <text x="576" y="110" font-size="12" font-weight="700" fill="#e9edf2">MIPS</text>
+  <text x="356" y="140" font-size="10" fill="#6e7390" letter-spacing="2">ENGINE</text>
+  <polygon points="434,124 525,124 532,131 532,147 441,147 434,140" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="434,124 438,124 438,144 434,140" fill="#00e5ff"/>
+  <text x="447" y="140" font-size="12" font-weight="700" fill="#e9edf2">Unity Mono</text>
+  <polygon points="540,124 646,124 653,131 653,147 547,147 540,140" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="540,124 544,124 544,144 540,140" fill="#00e5ff"/>
+  <text x="553" y="140" font-size="12" font-weight="700" fill="#e9edf2">Unity IL2CPP</text>
+  <polygon points="661,124 714,124 721,131 721,147 668,147 661,140" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="661,124 665,124 665,144 661,140" fill="#00e5ff"/>
+  <text x="674" y="140" font-size="12" font-weight="700" fill="#e9edf2">Godot</text>
+  <text x="356" y="170" font-size="10" fill="#6e7390" letter-spacing="2">BYPASS</text>
+  <polygon points="434,154 517,154 524,161 524,177 441,177 434,170" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="434,154 438,154 438,174 434,170" fill="#00e5ff"/>
+  <text x="447" y="170" font-size="12" font-weight="700" fill="#e9edf2">Nanomites</text>
+  <polygon points="532,154 593,154 600,161 600,177 539,177 532,170" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="532,154 536,154 536,174 532,170" fill="#00e5ff"/>
+  <text x="545" y="170" font-size="12" font-weight="700" fill="#e9edf2">Keygen</text>
+  <polygon points="162,182 480,182 468,220 150,220" fill="#b026ff"/>
+  <text x="315" y="206" font-size="15" font-weight="700" fill="#0b0b10" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>
 </svg>

@@ -137,9 +137,32 @@ def header(num, title):
 
 
 # ── Focus : offensif ∩ reverse = binary exploitation ───────────────────────
+REVERSE_TARGETS = [
+    ("FORMAT", ["ELF", "PE", "APK"]),
+    ("ARCH", ["x86-64", "ARM", "MIPS"]),
+    ("ENGINE", ["Unity Mono", "Unity IL2CPP", "Godot"]),
+    ("BYPASS", ["Nanomites", "Keygen"]),
+]
+
+
 def focus():
-    W, H, PH = 850, 146, 122
-    L, R = (0, 410), (440, 850)
+    W, H, PH = 850, 224, 198
+    L, R = (0, 300), (330, 850)
+
+    def targets(x0):
+        out = []
+        for r, (label, items) in enumerate(REVERSE_TARGETS):
+            y = 64 + r * 30
+            out.append(f'<text x="{x0 + 26}" y="{y + 16}" font-size="10" fill="{DIM}" letter-spacing="2">{label}</text>')
+            x = x0 + 104
+            for it in items:
+                w = round(len(it) * 7.6 + 22)
+                shape = [(x, y), (x + w - 7, y), (x + w, y + 7), (x + w, y + 23), (x + 7, y + 23), (x, y + 16)]
+                out.append(f'<polygon points="{pts(shape)}" fill="{BG}" stroke="{LINE}"/>')
+                out.append(f'<polygon points="{pts([(x, y), (x + 4, y), (x + 4, y + 20), (x, y + 16)])}" fill="{CYAN}"/>')
+                out.append(f'<text x="{x + 13}" y="{y + 16}" font-size="12" font-weight="700" fill="{TXT}">{it}</text>')
+                x += w + 8
+        return "\n  ".join(out)
 
     def panel(x0, x1, color, name, idx, item, chamfer_left):
         if chamfer_left:
@@ -153,15 +176,17 @@ def focus():
   <text x="{x0 + 26}" y="38" font-size="13" font-weight="700" fill="{color}" letter-spacing="3">{name}</text>
   <text x="{x1 - 22}" y="38" font-size="10" fill="{DIM}" text-anchor="end">{idx}</text>
   <path d="M{x0 + 26},52 H{x1 - 22}" stroke="{LINE}"/>
-  <rect x="{x0 + 26}" y="76" width="8" height="8" fill="{color}"/>
-  <text x="{x0 + 46}" y="85" font-size="16" fill="{TXT}">{item}</text>'''
+  {item}'''
 
-    bridge = [(222, 104), (640, 104), (628, 142), (210, 142)]
-    body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", "Privilege escalation", True)}
-  {panel(*R, CYAN, "REVERSE", "0x02", "ELF / PE analysis", False)}
+    privesc = (f'<rect x="26" y="76" width="8" height="8" fill="{RED}"/>'
+               f'<text x="46" y="85" font-size="16" fill="{TXT}">Privilege escalation</text>')
+    bridge = [(162, 182), (480, 182), (468, 220), (150, 220)]
+    body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", privesc, True)}
+  {panel(*R, CYAN, "REVERSE", "0x02", targets(R[0]), False)}
   <polygon points="{pts(bridge)}" fill="{VIO}"/>
-  <text x="425" y="128" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
-    return svg(W, H, body, "Focus: Offensive (privilege escalation), Reverse (ELF/PE analysis), both: binary exploitation")
+  <text x="315" y="206" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
+    rev = "; ".join(f"{k}: {', '.join(v)}" for k, v in REVERSE_TARGETS)
+    return svg(W, H, body, f"Focus: Offensive (privilege escalation), Reverse ({rev}), both: binary exploitation")
 
 
 # ── Loadout ────────────────────────────────────────────────────────────────
