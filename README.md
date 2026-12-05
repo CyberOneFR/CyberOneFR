@@ -2,7 +2,7 @@
 
 <br>
 
-Low-level security enthusiast. I take binaries apart — reading disassembly, stepping through them instruction by instruction — until I understand exactly how they work, and where they break.
+I read binaries instruction by instruction, following the execution flow the way a symbolic execution engine would — every path, every constraint — until I know exactly where it breaks.
 
 <br>
 
