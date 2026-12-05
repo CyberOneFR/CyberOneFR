@@ -1,0 +1,218 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="930" height="1292" viewBox="0 0 930 1292" role="img" aria-label="CyberOne — offensive security, reverse engineering, binary exploitation | I read binaries instruction by instruction, following the execution flow the way a symbolic execution engine would — every path, every constraint — until I know exactly where it breaks. | 01 FOCUS | Focus: Offensive (ESCALATE: Privesc, Kernel, Sandbox escape; MEMORY: Stack, Heap; TECHNIQUE: ROP, BROP, Race condition; CRAFT: Manual shellcoding), Reverse (FORMAT: ELF, PE, APK; ARCH: x86-64, ARM, MIPS; ENGINE: Unity Mono, Unity IL2CPP, Godot), both: binary exploitation | 02 LOADOUT | Loadout: LANG: C, C++, Python, Bash, Perl; DEBUG: GDB, Ghidra; DECOMP: jadx, ilspycmd, unluac, unpyc; EXPLOIT: pwntools, ROPgadget, Z3; ENV: Linux | 03 PLATFORM | Root-Me: CyberOne">
+<style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}
+.ga{visibility:hidden;animation:ga 7s infinite steps(1)}
+.gb{visibility:hidden;animation:gb 7s infinite steps(1)}
+@keyframes ga{0%,90%{visibility:hidden}91%{visibility:visible;transform:translateX(-12px)}92.5%{transform:translateX(9px)}94%,100%{visibility:hidden}}
+@keyframes gb{0%,91.5%{visibility:hidden}92%{visibility:visible;transform:translateX(14px)}93.5%{transform:translateX(-6px)}94.5%,100%{visibility:hidden}}
+.bk{animation:bk 1.4s infinite steps(1)}@keyframes bk{50%{visibility:hidden}}</style>
+<defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24,0 H0 V24" fill="none" stroke="#0d0e13"/>
+    </pattern>
+    <pattern id="cross" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M0,-4 V4 M-4,0 H4 M96,-4 V4 M92,0 H100 M0,92 V100 M-4,96 H4 M96,92 V100 M92,96 H100" stroke="#191a22"/>
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="3" height="10" fill="#191a22"/>
+    </pattern>
+    <clipPath id="frame"><polygon points="0,0 902,0 930,28 930,1292 28,1292 0,1264"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="930" height="1292" fill="#08080b"/>
+    <rect width="930" height="1292" fill="url(#grid)"/>
+    <rect width="930" height="1292" fill="url(#cross)"/>
+    <polygon points="710,0 902,0 930,28 930,120" fill="url(#hatch)"/>
+    <polygon points="0,1228 0,1264 28,1292 110,1292" fill="url(#hatch)"/>
+  </g>
+  <polygon points="0,0 902,0 930,28 930,1292 28,1292 0,1264" fill="none" stroke="#1a1b23" stroke-width="2"/>
+  <polygon points="0,0 22,0 0,22" fill="#a3223a"/>
+  <polygon points="930,1292 908,1292 930,1270" fill="#2a4a96"/>
+  <path d="M902,0 L930,28" stroke="#2a4a96" stroke-width="3"/>
+  <path d="M0,1264 L28,1292" stroke="#a3223a" stroke-width="3"/>
+  <path d="M18,48 V1252 M912,48 V1252 M14,48 H22 M916,48 H908 M14,60 H18 M916,60 H912 M14,72 H18 M916,72 H912 M14,84 H18 M916,84 H912 M14,96 H18 M916,96 H912 M14,108 H18 M916,108 H912 M14,120 H18 M916,120 H912 M14,132 H18 M916,132 H912 M14,144 H22 M916,144 H908 M14,156 H18 M916,156 H912 M14,168 H18 M916,168 H912 M14,180 H18 M916,180 H912 M14,192 H18 M916,192 H912 M14,204 H18 M916,204 H912 M14,216 H18 M916,216 H912 M14,228 H18 M916,228 H912 M14,240 H22 M916,240 H908 M14,252 H18 M916,252 H912 M14,264 H18 M916,264 H912 M14,276 H18 M916,276 H912 M14,288 H18 M916,288 H912 M14,300 H18 M916,300 H912 M14,312 H18 M916,312 H912 M14,324 H18 M916,324 H912 M14,336 H22 M916,336 H908 M14,348 H18 M916,348 H912 M14,360 H18 M916,360 H912 M14,372 H18 M916,372 H912 M14,384 H18 M916,384 H912 M14,396 H18 M916,396 H912 M14,408 H18 M916,408 H912 M14,420 H18 M916,420 H912 M14,432 H22 M916,432 H908 M14,444 H18 M916,444 H912 M14,456 H18 M916,456 H912 M14,468 H18 M916,468 H912 M14,480 H18 M916,480 H912 M14,492 H18 M916,492 H912 M14,504 H18 M916,504 H912 M14,516 H18 M916,516 H912 M14,528 H22 M916,528 H908 M14,540 H18 M916,540 H912 M14,552 H18 M916,552 H912 M14,564 H18 M916,564 H912 M14,576 H18 M916,576 H912 M14,588 H18 M916,588 H912 M14,600 H18 M916,600 H912 M14,612 H18 M916,612 H912 M14,624 H22 M916,624 H908 M14,636 H18 M916,636 H912 M14,648 H18 M916,648 H912 M14,660 H18 M916,660 H912 M14,672 H18 M916,672 H912 M14,684 H18 M916,684 H912 M14,696 H18 M916,696 H912 M14,708 H18 M916,708 H912 M14,720 H22 M916,720 H908 M14,732 H18 M916,732 H912 M14,744 H18 M916,744 H912 M14,756 H18 M916,756 H912 M14,768 H18 M916,768 H912 M14,780 H18 M916,780 H912 M14,792 H18 M916,792 H912 M14,804 H18 M916,804 H912 M14,816 H22 M916,816 H908 M14,828 H18 M916,828 H912 M14,840 H18 M916,840 H912 M14,852 H18 M916,852 H912 M14,864 H18 M916,864 H912 M14,876 H18 M916,876 H912 M14,888 H18 M916,888 H912 M14,900 H18 M916,900 H912 M14,912 H22 M916,912 H908 M14,924 H18 M916,924 H912 M14,936 H18 M916,936 H912 M14,948 H18 M916,948 H912 M14,960 H18 M916,960 H912 M14,972 H18 M916,972 H912 M14,984 H18 M916,984 H912 M14,996 H18 M916,996 H912 M14,1008 H22 M916,1008 H908 M14,1020 H18 M916,1020 H912 M14,1032 H18 M916,1032 H912 M14,1044 H18 M916,1044 H912 M14,1056 H18 M916,1056 H912 M14,1068 H18 M916,1068 H912 M14,1080 H18 M916,1080 H912 M14,1092 H18 M916,1092 H912 M14,1104 H22 M916,1104 H908 M14,1116 H18 M916,1116 H912 M14,1128 H18 M916,1128 H912 M14,1140 H18 M916,1140 H912 M14,1152 H18 M916,1152 H912 M14,1164 H18 M916,1164 H912 M14,1176 H18 M916,1176 H912 M14,1188 H18 M916,1188 H912 M14,1200 H22 M916,1200 H908 M14,1212 H18 M916,1212 H912 M14,1224 H18 M916,1224 H912 M14,1236 H18 M916,1236 H912 M14,1248 H18 M916,1248 H912" stroke="#1a1b23"/>
+  <polygon points="6,486 14,492 6,498" fill="#a3223a"/><polygon points="6,808 14,814 6,820" fill="#2a4a96"/><polygon points="6,1130 14,1136 6,1142" fill="#a3223a"/>
+<g transform="translate(40,40)"><polygon points="0,0 824,0 850,26 850,270 26,270 0,244" fill="#050507" stroke="#1a1b23"/>
+  <text x="64" y="34" font-size="10" fill="#4c5062" letter-spacing="2">// PROFILE.README</text>
+  <rect class="bk" x="50" y="27" width="7" height="7" fill="#a3223a"/>
+  <text x="794" y="34" font-size="10" fill="#4c5062" letter-spacing="2" text-anchor="end">BUILD 2026.12</text>
+  <path d="M46,62 H54 M50,62 V142 M46,142 H54" stroke="#4c5062"/>
+  <text x="40" y="106" font-size="9" fill="#4c5062" text-anchor="end">80</text>
+  <path transform="translate(69,67)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#a3223a" fill-rule="evenodd"/>
+  <path transform="translate(64,62)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#c3c7d1" fill-rule="evenodd"/>
+  <polygon points="612,62 646,62 646,78 640,84 612,84" fill="#a3223a"/>
+  <text x="628" y="78" font-size="12" font-weight="700" fill="#c3c7d1" text-anchor="middle">FR</text>
+  
+  <clipPath id="c1"><rect x="0" y="76" width="850" height="12"/></clipPath>
+  <g clip-path="url(#c1)"><g class="ga">
+    <rect x="-40" y="76" width="930" height="12" fill="#050507"/>
+    <path transform="translate(69,67)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#2a4a96" fill-rule="evenodd"/>
+    <path transform="translate(64,62)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#c3c7d1" fill-rule="evenodd"/>
+  </g></g>
+  
+  <clipPath id="c2"><rect x="0" y="114" width="850" height="9"/></clipPath>
+  <g clip-path="url(#c2)"><g class="gb">
+    <rect x="-40" y="114" width="930" height="9" fill="#050507"/>
+    <path transform="translate(69,67)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#2a4a96" fill-rule="evenodd"/>
+    <path transform="translate(64,62)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#c3c7d1" fill-rule="evenodd"/>
+  </g></g>
+  <text x="64" y="188" font-size="13" letter-spacing="2.5" font-weight="700"><tspan fill="#c3c7d1">OFFENSIVE SECURITY</tspan><tspan fill="#a3223a">  /  </tspan><tspan fill="#c3c7d1">REVERSE ENGINEERING</tspan><tspan fill="#a3223a">  /  </tspan><tspan fill="#c3c7d1">BINARY EXPLOITATION</tspan></text>
+  
+  <polygon points="742,64 782,104 742,144 702,104" fill="none" stroke="#2a4a96" stroke-width="2"/>
+  <polygon points="742,95 751,104 742,113 733,104" fill="#a3223a"/>
+  <path d="M680,104 H724 M760,104 H804 M742,42 V86 M742,122 V166" stroke="#c3c7d1" stroke-width="1.5"/>
+  <path d="M680,99 V109 M804,99 V109 M737,42 H747 M737,166 H747" stroke="#c3c7d1" stroke-width="1.5"/>
+  <text x="750" y="162" font-size="9" fill="#4c5062">X0742 Y0104</text>
+  <path d="M64,232 H794" stroke="#1a1b23"/><path d="M64,232 V223" stroke="#4c5062"/><text x="67" y="246" font-size="9" fill="#4c5062">0x000</text><path d="M80,232 V228" stroke="#1a1b23"/><path d="M96,232 V228" stroke="#1a1b23"/><path d="M112,232 V228" stroke="#1a1b23"/><path d="M128,232 V223" stroke="#4c5062"/><text x="131" y="246" font-size="9" fill="#4c5062">0x100</text><path d="M144,232 V228" stroke="#1a1b23"/><path d="M160,232 V228" stroke="#1a1b23"/><path d="M176,232 V228" stroke="#1a1b23"/><path d="M192,232 V223" stroke="#4c5062"/><text x="195" y="246" font-size="9" fill="#4c5062">0x200</text><path d="M208,232 V228" stroke="#1a1b23"/><path d="M224,232 V228" stroke="#1a1b23"/><path d="M240,232 V228" stroke="#1a1b23"/><path d="M256,232 V223" stroke="#4c5062"/><text x="259" y="246" font-size="9" fill="#4c5062">0x300</text><path d="M272,232 V228" stroke="#1a1b23"/><path d="M288,232 V228" stroke="#1a1b23"/><path d="M304,232 V228" stroke="#1a1b23"/><path d="M320,232 V223" stroke="#4c5062"/><text x="323" y="246" font-size="9" fill="#4c5062">0x400</text><path d="M336,232 V228" stroke="#1a1b23"/><path d="M352,232 V228" stroke="#1a1b23"/><path d="M368,232 V228" stroke="#1a1b23"/><path d="M384,232 V223" stroke="#4c5062"/><text x="387" y="246" font-size="9" fill="#4c5062">0x500</text><path d="M400,232 V228" stroke="#1a1b23"/><path d="M416,232 V228" stroke="#1a1b23"/><path d="M432,232 V228" stroke="#1a1b23"/><path d="M448,232 V223" stroke="#4c5062"/><text x="451" y="246" font-size="9" fill="#4c5062">0x600</text><path d="M464,232 V228" stroke="#1a1b23"/><path d="M480,232 V228" stroke="#1a1b23"/><path d="M496,232 V228" stroke="#1a1b23"/><path d="M512,232 V223" stroke="#4c5062"/><text x="515" y="246" font-size="9" fill="#4c5062">0x700</text><path d="M528,232 V228" stroke="#1a1b23"/><path d="M544,232 V228" stroke="#1a1b23"/><path d="M560,232 V228" stroke="#1a1b23"/><path d="M576,232 V223" stroke="#4c5062"/><text x="579" y="246" font-size="9" fill="#4c5062">0x800</text><path d="M592,232 V228" stroke="#1a1b23"/><path d="M608,232 V228" stroke="#1a1b23"/><path d="M624,232 V228" stroke="#1a1b23"/><path d="M640,232 V223" stroke="#4c5062"/><text x="643" y="246" font-size="9" fill="#4c5062">0x900</text><path d="M656,232 V228" stroke="#1a1b23"/><path d="M672,232 V228" stroke="#1a1b23"/><path d="M688,232 V228" stroke="#1a1b23"/><path d="M704,232 V223" stroke="#4c5062"/><text x="707" y="246" font-size="9" fill="#4c5062">0xA00</text><path d="M720,232 V228" stroke="#1a1b23"/><path d="M736,232 V228" stroke="#1a1b23"/><path d="M752,232 V228" stroke="#1a1b23"/><path d="M768,232 V223" stroke="#4c5062"/><text x="771" y="246" font-size="9" fill="#4c5062">0xB00</text><path d="M784,232 V228" stroke="#1a1b23"/></g>
+<g transform="translate(40,350)"><polygon points="0,0 4,0 4,74 0,70" fill="#a3223a"/><text x="24" y="16" font-size="15" fill="#c3c7d1">I read binaries instruction by instruction, following the execution flow</text><text x="24" y="42" font-size="15" fill="#c3c7d1">the way a symbolic execution engine would — every path, every constraint —</text><text x="24" y="68" font-size="15" fill="#c3c7d1">until I know exactly where it breaks.</text></g>
+<g transform="translate(40,468)"><polygon points="0,8 50,8 42,40 0,40" fill="#a3223a"/>
+  <text x="21" y="30" font-size="15" font-weight="700" fill="#c3c7d1" text-anchor="middle">01</text>
+  <text x="64" y="31" font-size="18" font-weight="700" fill="#c3c7d1" letter-spacing="4">FOCUS</text>
+  <path d="M157,24 H826" stroke="#1a1b23"/><path d="M189,20 V28" stroke="#1a1b23"/><path d="M221,20 V28" stroke="#1a1b23"/><path d="M253,20 V28" stroke="#1a1b23"/><path d="M285,20 V28" stroke="#1a1b23"/><path d="M317,20 V28" stroke="#1a1b23"/><path d="M349,20 V28" stroke="#1a1b23"/><path d="M381,20 V28" stroke="#1a1b23"/><path d="M413,20 V28" stroke="#1a1b23"/><path d="M445,20 V28" stroke="#1a1b23"/><path d="M477,20 V28" stroke="#1a1b23"/><path d="M509,20 V28" stroke="#1a1b23"/><path d="M541,20 V28" stroke="#1a1b23"/><path d="M573,20 V28" stroke="#1a1b23"/><path d="M605,20 V28" stroke="#1a1b23"/><path d="M637,20 V28" stroke="#1a1b23"/><path d="M669,20 V28" stroke="#1a1b23"/><path d="M701,20 V28" stroke="#1a1b23"/><path d="M733,20 V28" stroke="#1a1b23"/><path d="M765,20 V28" stroke="#1a1b23"/><path d="M797,20 V28" stroke="#1a1b23"/>
+  <polygon points="830,17 846,24 830,31" fill="#2a4a96"/></g>
+<g transform="translate(40,526)"><polygon points="18,0 413,0 413,198 0,198 0,18" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="18,0 413,0 413,5 13,5" fill="#a3223a"/>
+  <text x="26" y="38" font-size="13" font-weight="700" fill="#c4495d" letter-spacing="3">OFFENSIVE</text>
+  <text x="391" y="38" font-size="10" fill="#4c5062" text-anchor="end">0x01</text>
+  <path d="M26,52 H391" stroke="#1a1b23"/>
+  <text x="26" y="80" font-size="10" fill="#4c5062" letter-spacing="2">ESCALATE</text>
+  <polygon points="104,64 172,64 179,71 179,87 111,87 104,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,64 108,64 108,84 104,80" fill="#a3223a"/>
+  <text x="117" y="80" font-size="12" font-weight="700" fill="#c3c7d1">Privesc</text>
+  <polygon points="187,64 248,64 255,71 255,87 194,87 187,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="187,64 191,64 191,84 187,80" fill="#a3223a"/>
+  <text x="200" y="80" font-size="12" font-weight="700" fill="#c3c7d1">Kernel</text>
+  <polygon points="263,64 384,64 391,71 391,87 270,87 263,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="263,64 267,64 267,84 263,80" fill="#a3223a"/>
+  <text x="276" y="80" font-size="12" font-weight="700" fill="#c3c7d1">Sandbox escape</text>
+  <text x="26" y="110" font-size="10" fill="#4c5062" letter-spacing="2">MEMORY</text>
+  <polygon points="104,94 157,94 164,101 164,117 111,117 104,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,94 108,94 108,114 104,110" fill="#a3223a"/>
+  <text x="117" y="110" font-size="12" font-weight="700" fill="#c3c7d1">Stack</text>
+  <polygon points="172,94 217,94 224,101 224,117 179,117 172,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="172,94 176,94 176,114 172,110" fill="#a3223a"/>
+  <text x="185" y="110" font-size="12" font-weight="700" fill="#c3c7d1">Heap</text>
+  <text x="26" y="140" font-size="10" fill="#4c5062" letter-spacing="2">TECHNIQUE</text>
+  <polygon points="104,124 142,124 149,131 149,147 111,147 104,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,124 108,124 108,144 104,140" fill="#a3223a"/>
+  <text x="117" y="140" font-size="12" font-weight="700" fill="#c3c7d1">ROP</text>
+  <polygon points="157,124 202,124 209,131 209,147 164,147 157,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="157,124 161,124 161,144 157,140" fill="#a3223a"/>
+  <text x="170" y="140" font-size="12" font-weight="700" fill="#c3c7d1">BROP</text>
+  <polygon points="217,124 338,124 345,131 345,147 224,147 217,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="217,124 221,124 221,144 217,140" fill="#a3223a"/>
+  <text x="230" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Race condition</text>
+  <text x="26" y="170" font-size="10" fill="#4c5062" letter-spacing="2">CRAFT</text>
+  <polygon points="104,154 256,154 263,161 263,177 111,177 104,170" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,154 108,154 108,174 104,170" fill="#a3223a"/>
+  <text x="117" y="170" font-size="12" font-weight="700" fill="#c3c7d1">Manual shellcoding</text>
+  <polygon points="437,0 850,0 850,180 832,198 437,198" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="437,0 850,0 850,5 437,5" fill="#2a4a96"/>
+  <text x="463" y="38" font-size="13" font-weight="700" fill="#5b79c2" letter-spacing="3">REVERSE</text>
+  <text x="828" y="38" font-size="10" fill="#4c5062" text-anchor="end">0x02</text>
+  <path d="M463,52 H828" stroke="#1a1b23"/>
+  <text x="463" y="80" font-size="10" fill="#4c5062" letter-spacing="2">FORMAT</text>
+  <polygon points="541,64 579,64 586,71 586,87 548,87 541,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="541,64 545,64 545,84 541,80" fill="#2a4a96"/>
+  <text x="554" y="80" font-size="12" font-weight="700" fill="#c3c7d1">ELF</text>
+  <polygon points="594,64 624,64 631,71 631,87 601,87 594,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="594,64 598,64 598,84 594,80" fill="#2a4a96"/>
+  <text x="607" y="80" font-size="12" font-weight="700" fill="#c3c7d1">PE</text>
+  <polygon points="639,64 677,64 684,71 684,87 646,87 639,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="639,64 643,64 643,84 639,80" fill="#2a4a96"/>
+  <text x="652" y="80" font-size="12" font-weight="700" fill="#c3c7d1">APK</text>
+  <text x="463" y="110" font-size="10" fill="#4c5062" letter-spacing="2">ARCH</text>
+  <polygon points="541,94 602,94 609,101 609,117 548,117 541,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="541,94 545,94 545,114 541,110" fill="#2a4a96"/>
+  <text x="554" y="110" font-size="12" font-weight="700" fill="#c3c7d1">x86-64</text>
+  <polygon points="617,94 655,94 662,101 662,117 624,117 617,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="617,94 621,94 621,114 617,110" fill="#2a4a96"/>
+  <text x="630" y="110" font-size="12" font-weight="700" fill="#c3c7d1">ARM</text>
+  <polygon points="670,94 715,94 722,101 722,117 677,117 670,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="670,94 674,94 674,114 670,110" fill="#2a4a96"/>
+  <text x="683" y="110" font-size="12" font-weight="700" fill="#c3c7d1">MIPS</text>
+  <text x="463" y="140" font-size="10" fill="#4c5062" letter-spacing="2">ENGINE</text>
+  <polygon points="541,124 632,124 639,131 639,147 548,147 541,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="541,124 545,124 545,144 541,140" fill="#2a4a96"/>
+  <text x="554" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Unity Mono</text>
+  <polygon points="647,124 753,124 760,131 760,147 654,147 647,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="647,124 651,124 651,144 647,140" fill="#2a4a96"/>
+  <text x="660" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Unity IL2CPP</text>
+  <polygon points="768,124 821,124 828,131 828,147 775,147 768,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="768,124 772,124 772,144 768,140" fill="#2a4a96"/>
+  <text x="781" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Godot</text>
+  <polygon points="272,182 434,182 416,220 260,220" fill="#a3223a"/>
+  <polygon points="434,182 590,182 578,220 416,220" fill="#2a4a96"/>
+  <text x="425" y="206" font-size="15" font-weight="700" fill="#c3c7d1" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text></g>
+<g transform="translate(40,790)"><polygon points="0,8 50,8 42,40 0,40" fill="#a3223a"/>
+  <text x="21" y="30" font-size="15" font-weight="700" fill="#c3c7d1" text-anchor="middle">02</text>
+  <text x="64" y="31" font-size="18" font-weight="700" fill="#c3c7d1" letter-spacing="4">LOADOUT</text>
+  <path d="M187,24 H826" stroke="#1a1b23"/><path d="M219,20 V28" stroke="#1a1b23"/><path d="M251,20 V28" stroke="#1a1b23"/><path d="M283,20 V28" stroke="#1a1b23"/><path d="M315,20 V28" stroke="#1a1b23"/><path d="M347,20 V28" stroke="#1a1b23"/><path d="M379,20 V28" stroke="#1a1b23"/><path d="M411,20 V28" stroke="#1a1b23"/><path d="M443,20 V28" stroke="#1a1b23"/><path d="M475,20 V28" stroke="#1a1b23"/><path d="M507,20 V28" stroke="#1a1b23"/><path d="M539,20 V28" stroke="#1a1b23"/><path d="M571,20 V28" stroke="#1a1b23"/><path d="M603,20 V28" stroke="#1a1b23"/><path d="M635,20 V28" stroke="#1a1b23"/><path d="M667,20 V28" stroke="#1a1b23"/><path d="M699,20 V28" stroke="#1a1b23"/><path d="M731,20 V28" stroke="#1a1b23"/><path d="M763,20 V28" stroke="#1a1b23"/><path d="M795,20 V28" stroke="#1a1b23"/>
+  <polygon points="830,17 846,24 830,31" fill="#2a4a96"/></g>
+<g transform="translate(40,850)"><text x="0" y="24" font-size="11" fill="#4c5062" letter-spacing="2">LANG</text>
+  <path d="M82,19 H90" stroke="#1a1b23"/>
+  <polygon points="96,0 139,0 149,10 149,38 106,38 96,28" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="96,0 104,0 104,36 96,28" fill="#5b6072"/>
+  <text x="118" y="24" font-size="15" font-weight="700" fill="#c3c7d1">C</text>
+  <polygon points="159,0 220,0 230,10 230,38 169,38 159,28" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="159,0 167,0 167,36 159,28" fill="#5b6072"/>
+  <text x="181" y="24" font-size="15" font-weight="700" fill="#c3c7d1">C++</text>
+  <polygon points="240,0 328,0 338,10 338,38 250,38 240,28" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="240,0 248,0 248,36 240,28" fill="#5b6072"/>
+  <text x="262" y="24" font-size="15" font-weight="700" fill="#c3c7d1">Python</text>
+  <polygon points="348,0 418,0 428,10 428,38 358,38 348,28" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="348,0 356,0 356,36 348,28" fill="#5b6072"/>
+  <text x="370" y="24" font-size="15" font-weight="700" fill="#c3c7d1">Bash</text>
+  <polygon points="438,0 508,0 518,10 518,38 448,38 438,28" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="438,0 446,0 446,36 438,28" fill="#5b6072"/>
+  <text x="460" y="24" font-size="15" font-weight="700" fill="#c3c7d1">Perl</text>
+  <text x="0" y="70" font-size="11" fill="#4c5062" letter-spacing="2">DEBUG</text>
+  <path d="M82,65 H90" stroke="#1a1b23"/>
+  <polygon points="96,46 157,46 167,56 167,84 106,84 96,74" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="96,46 104,46 104,82 96,74" fill="#2a4a96"/>
+  <text x="118" y="70" font-size="15" font-weight="700" fill="#c3c7d1">GDB</text>
+  <polygon points="177,46 265,46 275,56 275,84 187,84 177,74" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="177,46 185,46 185,82 177,74" fill="#2a4a96"/>
+  <text x="199" y="70" font-size="15" font-weight="700" fill="#c3c7d1">Ghidra</text>
+  <text x="0" y="116" font-size="11" fill="#4c5062" letter-spacing="2">DECOMP</text>
+  <path d="M82,111 H90" stroke="#1a1b23"/>
+  <polygon points="96,92 166,92 176,102 176,130 106,130 96,120" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="96,92 104,92 104,128 96,120" fill="#2a4a96"/>
+  <text x="118" y="116" font-size="15" font-weight="700" fill="#c3c7d1">jadx</text>
+  <polygon points="186,92 292,92 302,102 302,130 196,130 186,120" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="186,92 194,92 194,128 186,120" fill="#2a4a96"/>
+  <text x="208" y="116" font-size="15" font-weight="700" fill="#c3c7d1">ilspycmd</text>
+  <polygon points="312,92 400,92 410,102 410,130 322,130 312,120" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="312,92 320,92 320,128 312,120" fill="#2a4a96"/>
+  <text x="334" y="116" font-size="15" font-weight="700" fill="#c3c7d1">unluac</text>
+  <polygon points="420,92 499,92 509,102 509,130 430,130 420,120" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="420,92 428,92 428,128 420,120" fill="#2a4a96"/>
+  <text x="442" y="116" font-size="15" font-weight="700" fill="#c3c7d1">unpyc</text>
+  <text x="0" y="162" font-size="11" fill="#4c5062" letter-spacing="2">EXPLOIT</text>
+  <path d="M82,157 H90" stroke="#1a1b23"/>
+  <polygon points="96,138 202,138 212,148 212,176 106,176 96,166" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="96,138 104,138 104,174 96,166" fill="#a3223a"/>
+  <text x="118" y="162" font-size="15" font-weight="700" fill="#c3c7d1">pwntools</text>
+  <polygon points="222,138 337,138 347,148 347,176 232,176 222,166" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="222,138 230,138 230,174 222,166" fill="#a3223a"/>
+  <text x="244" y="162" font-size="15" font-weight="700" fill="#c3c7d1">ROPgadget</text>
+  <polygon points="357,138 409,138 419,148 419,176 367,176 357,166" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="357,138 365,138 365,174 357,166" fill="#a3223a"/>
+  <text x="379" y="162" font-size="15" font-weight="700" fill="#c3c7d1">Z3</text>
+  <text x="0" y="208" font-size="11" fill="#4c5062" letter-spacing="2">ENV</text>
+  <path d="M82,203 H90" stroke="#1a1b23"/>
+  <polygon points="96,184 175,184 185,194 185,222 106,222 96,212" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="96,184 104,184 104,220 96,212" fill="#5b6072"/>
+  <text x="118" y="208" font-size="15" font-weight="700" fill="#c3c7d1">Linux</text></g>
+<g transform="translate(40,1112)"><polygon points="0,8 50,8 42,40 0,40" fill="#a3223a"/>
+  <text x="21" y="30" font-size="15" font-weight="700" fill="#c3c7d1" text-anchor="middle">03</text>
+  <text x="64" y="31" font-size="18" font-weight="700" fill="#c3c7d1" letter-spacing="4">PLATFORM</text>
+  <path d="M202,24 H826" stroke="#1a1b23"/><path d="M234,20 V28" stroke="#1a1b23"/><path d="M266,20 V28" stroke="#1a1b23"/><path d="M298,20 V28" stroke="#1a1b23"/><path d="M330,20 V28" stroke="#1a1b23"/><path d="M362,20 V28" stroke="#1a1b23"/><path d="M394,20 V28" stroke="#1a1b23"/><path d="M426,20 V28" stroke="#1a1b23"/><path d="M458,20 V28" stroke="#1a1b23"/><path d="M490,20 V28" stroke="#1a1b23"/><path d="M522,20 V28" stroke="#1a1b23"/><path d="M554,20 V28" stroke="#1a1b23"/><path d="M586,20 V28" stroke="#1a1b23"/><path d="M618,20 V28" stroke="#1a1b23"/><path d="M650,20 V28" stroke="#1a1b23"/><path d="M682,20 V28" stroke="#1a1b23"/><path d="M714,20 V28" stroke="#1a1b23"/><path d="M746,20 V28" stroke="#1a1b23"/><path d="M778,20 V28" stroke="#1a1b23"/><path d="M810,20 V28" stroke="#1a1b23"/>
+  <polygon points="830,17 846,24 830,31" fill="#2a4a96"/></g>
+<g transform="translate(40,1172)"><polygon points="0,0 344,0 360,16 360,56 16,56 0,40" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="0,0 56,0 56,56 16,56 0,40" fill="#a3223a"/>
+  <polygon points="22,18 38,28 22,38" fill="#c3c7d1"/>
+  <text x="74" y="25" font-size="10" fill="#4c5062" letter-spacing="2">ROOT-ME</text>
+  <text x="74" y="43" font-size="15" font-weight="700" fill="#c3c7d1">root-me.org/CyberOne</text>
+  <path d="M344,0 L360,16" stroke="#2a4a96" stroke-width="3"/></g>
+<path d="M315.0,1262 H375.0 M555.0,1262 H615.0" stroke="#1a1b23"/><text x="465.0" y="1266" font-size="10" fill="#4c5062" letter-spacing="3" text-anchor="middle">EOF // 0x050C</text>
+</svg>

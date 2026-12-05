@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère tous les SVG du profil dans assets/.
+"""Génère assets/profile.svg : tout le profil en une seule image, sur un fond commun.
 
     python3 scripts/build.py
 
@@ -12,6 +12,7 @@ OUT = Path(__file__).resolve().parent.parent / "assets"
 
 # ── Palette (opaque uniquement) ────────────────────────────────────────────
 BG, PANEL, LINE = "#050507", "#0a0a0e", "#1a1b23"
+CANVAS, GRID, GRID2 = "#08080b", "#0d0e13", "#191a22"  # fond général
 DIM, TXT = "#4c5062", "#c3c7d1"
 RED, BLUE = "#a3223a", "#2a4a96"   # rouge sombre = offensif, bleu profond = reverse
 NEUT = "#5b6072"                   # accent neutre = commun aux deux
@@ -29,8 +30,8 @@ def pts(p):
 
 
 def svg(w, h, body, label, style=""):
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
-            f'role="img" aria-label="{label}">\n<style>text{{font-family:{MONO}}}{style}</style>\n{body}\n</svg>\n')
+    """Un bloc : dimensions + contenu. Assemblé ensuite par profile()."""
+    return {"w": w, "h": h, "body": body, "label": label, "style": style}
 
 
 # ── Logotype : glyphes 56×80, trait 14 ─────────────────────────────────────
@@ -104,9 +105,6 @@ def banner():
 .bk{animation:bk 1.4s infinite steps(1)}@keyframes bk{50%{visibility:hidden}}"""
 
     body = f'''<polygon points="{pts([(0, 0), (W - 26, 0), (W, 26), (W, H), (26, H), (0, H - 26)])}" fill="{BG}" stroke="{LINE}"/>
-  <polygon points="0,0 20,0 0,20" fill="{RED}"/>
-  <polygon points="{W},{H} {W - 20},{H} {W},{H - 20}" fill="{BLUE}"/>
-  <path d="M{W - 26},0 L{W},26 M0,{H - 26} L26,{H}" stroke="{DIM}" stroke-width="2"/>
   <text x="{X}" y="34" font-size="10" fill="{DIM}" letter-spacing="2">// PROFILE.README</text>
   <rect class="bk" x="{X - 14}" y="27" width="7" height="7" fill="{RED}"/>
   <text x="794" y="34" font-size="10" fill="{DIM}" letter-spacing="2" text-anchor="end">BUILD 2026.12</text>
@@ -249,17 +247,102 @@ def rootme():
     return svg(W, H, body, "Root-Me: CyberOne")
 
 
+# ── Assemblage ─────────────────────────────────────────────────────────────
+INTRO = [
+    "I read binaries instruction by instruction, following the execution flow",
+    "the way a symbolic execution engine would — every path, every constraint —",
+    "until I know exactly where it breaks.",
+]
+
+
+def intro():
+    W, H = 850, 26 * len(INTRO) - 4
+    lines = "".join(f'<text x="24" y="{16 + i * 26}" font-size="15" fill="{TXT}">{t}</text>' for i, t in enumerate(INTRO))
+    body = f'''<polygon points="0,0 4,0 4,{H} 0,{H - 4}" fill="{RED}"/>{lines}'''
+    return svg(W, H, body, " ".join(INTRO))
+
+
+def background(W, H, marks):
+    """Fond : grille fine, croix de repère, rails gradués, hachures, cadre biseauté."""
+    c = 28  # biseau du cadre
+    frame = [(0, 0), (W - c, 0), (W, c), (W, H), (c, H), (0, H - c)]
+    hatch_tr = [(W - 220, 0), (W - c, 0), (W, c), (W, 120)]
+    hatch_bl = [(0, H - 64), (0, H - c), (c, H), (110, H)]
+    rail = []
+    for y in range(48, H - 40, 12):
+        big = (y - 48) % 96 == 0
+        rail.append(f'M14,{y} H{22 if big else 18} M{W - 14},{y} H{W - (22 if big else 18)}')
+    labels = "".join(
+        f'<polygon points="6,{y - 6} 14,{y} 6,{y + 6}" fill="{color}"/>'
+        for y, n, color in marks)
+    return f'''<defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24,0 H0 V24" fill="none" stroke="{GRID}"/>
+    </pattern>
+    <pattern id="cross" width="96" height="96" patternUnits="userSpaceOnUse">
+      <path d="M0,-4 V4 M-4,0 H4 M96,-4 V4 M92,0 H100 M0,92 V100 M-4,96 H4 M96,92 V100 M92,96 H100" stroke="{GRID2}"/>
+    </pattern>
+    <pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="3" height="10" fill="{GRID2}"/>
+    </pattern>
+    <clipPath id="frame"><polygon points="{pts(frame)}"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="{W}" height="{H}" fill="{CANVAS}"/>
+    <rect width="{W}" height="{H}" fill="url(#grid)"/>
+    <rect width="{W}" height="{H}" fill="url(#cross)"/>
+    <polygon points="{pts(hatch_tr)}" fill="url(#hatch)"/>
+    <polygon points="{pts(hatch_bl)}" fill="url(#hatch)"/>
+  </g>
+  <polygon points="{pts(frame)}" fill="none" stroke="{LINE}" stroke-width="2"/>
+  <polygon points="0,0 22,0 0,22" fill="{RED}"/>
+  <polygon points="{W},{H} {W - 22},{H} {W},{H - 22}" fill="{BLUE}"/>
+  <path d="M{W - c},0 L{W},{c}" stroke="{BLUE}" stroke-width="3"/>
+  <path d="M0,{H - c} L{c},{H}" stroke="{RED}" stroke-width="3"/>
+  <path d="M18,48 V{H - 40} M{W - 18},48 V{H - 40} {" ".join(rail)}" stroke="{LINE}"/>
+  {labels}'''
+
+
+def profile():
+    PAD = 40
+    # (bloc, espace avant, n° de section à repérer sur le rail)
+    layout = [
+        (banner(), 40, None),
+        (intro(), 40, None),
+        (header("01", "FOCUS"), 44, "01"),
+        (focus(), 10, None),
+        (header("02", "LOADOUT"), 40, "02"),
+        (loadout(), 12, None),
+        (header("03", "PLATFORM"), 40, "03"),
+        (rootme(), 12, None),
+    ]
+    W = 850 + 2 * PAD
+    y, placed, marks = 0, [], []
+    for part, gap, mark in layout:
+        y += gap
+        placed.append((part, y))
+        if mark:
+            marks.append((y + 24, mark, RED if mark != "02" else BLUE))
+        y += part["h"]
+    H = y + 64
+
+    eof = (f'<path d="M{W / 2 - 150},{H - 30} H{W / 2 - 90} M{W / 2 + 90},{H - 30} H{W / 2 + 150}" stroke="{LINE}"/>'
+           f'<text x="{W / 2}" y="{H - 26}" font-size="10" fill="{DIM}" letter-spacing="3" text-anchor="middle">'
+           f'EOF // 0x{H:04X}</text>')
+    parts = "\n".join(f'<g transform="translate({PAD},{py})">{p["body"]}</g>' for p, py in placed)
+    style = "".join(p["style"] for p, _ in placed)
+    label = " | ".join(p["label"] for p, _ in placed)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" '
+            f'role="img" aria-label="{label}">\n<style>text{{font-family:{MONO}}}{style}</style>\n'
+            f'{background(W, H, marks)}\n{parts}\n{eof}\n</svg>\n')
+
+
+def alt():
+    return "CyberOne — offensive security, reverse engineering, binary exploitation. " + " ".join(INTRO) + \
+        f" {focus_alt()}. {loadout_alt()}. Platform: Root-Me (CyberOne)."
+
+
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
-    files = {
-        "banner.svg": banner(),
-        "h-focus.svg": header("01", "FOCUS"),
-        "focus.svg": focus(),
-        "h-loadout.svg": header("02", "LOADOUT"),
-        "loadout.svg": loadout(),
-        "h-platform.svg": header("03", "PLATFORM"),
-        "rootme.svg": rootme(),
-    }
-    for name, content in files.items():
-        (OUT / name).write_text(content, encoding="utf-8")
-        print("wrote", OUT / name)
+    (OUT / "profile.svg").write_text(profile(), encoding="utf-8")
+    print("wrote", OUT / "profile.svg")
