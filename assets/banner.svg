@@ -1,116 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="850" height="230" viewBox="0 0 850 230" role="img" aria-label="CyberOneFR">
-  <defs>
-    <style>
-      .mono { font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace; }
-      .title { font-size: 62px; font-weight: 800; letter-spacing: 10px; }
-      .sub { font-size: 15px; letter-spacing: 2px; }
-      .hud { font-size: 10px; letter-spacing: 2px; fill: #00e5ff; opacity: .55; }
-
-      /* glitch : deux calques décalés qui n'apparaissent que brièvement */
-      .g-red  { fill: #ff2a55; opacity: 0; animation: glitchR 6s infinite steps(1); }
-      .g-cyan { fill: #00e5ff; opacity: 0; animation: glitchC 6s infinite steps(1); }
-      @keyframes glitchR {
-        0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
-        89% { opacity: .85; transform: translate(-4px, 1px); }
-        91% { opacity: .85; transform: translate(3px, -1px); }
-        93% { opacity: 0; }
-        95% { opacity: .7; transform: translate(-2px, 0); }
-        96% { opacity: 0; }
-      }
-      @keyframes glitchC {
-        0%, 88%, 100% { opacity: 0; transform: translate(0, 0); }
-        89% { opacity: .85; transform: translate(4px, -1px); }
-        91% { opacity: .85; transform: translate(-3px, 1px); }
-        93% { opacity: 0; }
-        95% { opacity: .7; transform: translate(2px, 0); }
-        96% { opacity: 0; }
-      }
-      .main { animation: flicker 6s infinite; }
-      @keyframes flicker {
-        0%, 88%, 100% { opacity: 1; }
-        89% { opacity: .75; } 90% { opacity: 1; } 95% { opacity: .85; } 96% { opacity: 1; }
-      }
-
-      /* barre de balayage verticale */
-      .scan { animation: scan 5s linear infinite; }
-      @keyframes scan { from { transform: translateY(-60px); } to { transform: translateY(240px); } }
-
-      .blink { animation: blink 1.2s infinite steps(1); }
-      @keyframes blink { 50% { opacity: 0; } }
-
-      .sub-in { opacity: 0; animation: fadein .8s ease-out .6s forwards; }
-      @keyframes fadein { to { opacity: 1; } }
-    </style>
-
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="#00e5ff" stroke-width=".5" opacity=".07"/>
-    </pattern>
-    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#000" opacity=".28"/>
-    </pattern>
-    <radialGradient id="vignette" cx="50%" cy="50%" r="70%">
-      <stop offset="0%" stop-color="#14062a" stop-opacity=".9"/>
-      <stop offset="60%" stop-color="#07070c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#00e5ff" stop-opacity="0"/>
-      <stop offset=".5" stop-color="#00e5ff" stop-opacity=".07"/>
-      <stop offset="1" stop-color="#00e5ff" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#00e5ff"/>
-      <stop offset=".5" stop-color="#b026ff"/>
-      <stop offset="1" stop-color="#ff2a55"/>
-    </linearGradient>
-    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%">
-      <feGaussianBlur stdDeviation="5" result="b1"/>
-      <feGaussianBlur in="SourceGraphic" stdDeviation="1.5" result="b2"/>
-      <feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <filter id="softglow" x="-10%" y="-100%" width="120%" height="300%">
-      <feGaussianBlur stdDeviation="2" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-    <clipPath id="frame"><rect width="850" height="230" rx="10"/></clipPath>
-  </defs>
-
-  <g clip-path="url(#frame)">
-    <rect width="850" height="230" fill="#07070c"/>
-    <rect width="850" height="230" fill="url(#vignette)"/>
-    <rect width="850" height="230" fill="url(#grid)"/>
-    <rect class="scan" width="850" height="60" fill="url(#scanGrad)"/>
-
-    <!-- HUD -->
-    <g stroke="#00e5ff" stroke-width="1.5" fill="none" opacity=".7">
-      <path d="M16 36V16H36"/>
-      <path d="M814 16H834V36"/>
-      <path d="M16 194V214H36"/>
-      <path d="M834 194V214H814"/>
-    </g>
-    <text class="mono hud" x="46" y="28">[ SYS::ONLINE ]</text>
-    <circle class="blink" cx="40" cy="25" r="2.5" fill="#ff2a55"/>
-    <text class="mono hud" x="804" y="28" text-anchor="end">43 79 62 65 72 4F 6E 65</text>
-    <text class="mono hud" x="46" y="210">SEC_LVL ▮▮▮▮▯</text>
-    <text class="mono hud" x="804" y="210" text-anchor="end">FR // 0x0F</text>
-
-    <!-- Titre -->
-    <g class="mono title" text-anchor="middle">
-      <text class="g-red"  x="425" y="122">CYBERONEFR</text>
-      <text class="g-cyan" x="425" y="122">CYBERONEFR</text>
-      <text class="main" x="425" y="122" fill="#e6fbff" filter="url(#glow)" style="fill:#e6fbff">CYBERONEFR</text>
-    </g>
-
-    <!-- Ligne néon -->
-    <rect x="275" y="140" width="300" height="2" fill="url(#edge)" filter="url(#softglow)"/>
-
-    <!-- Sous-titre -->
-    <g class="sub-in">
-      <text class="mono sub" x="425" y="172" text-anchor="middle" fill="#8a8fa8">
-        <tspan fill="#b026ff">&gt;</tspan> offensive security <tspan fill="#ff2a55">·</tspan> reverse engineering <tspan fill="#ff2a55">·</tspan> ctf<tspan class="blink" fill="#00e5ff">_</tspan>
-      </text>
-    </g>
-
-    <rect width="850" height="230" fill="url(#scanlines)"/>
-    <rect x=".5" y=".5" width="849" height="229" rx="10" fill="none" stroke="url(#edge)" stroke-opacity=".45"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="270" viewBox="0 0 850 270" role="img" aria-label="CyberOne — offensive security, reverse engineering, binary exploitation">
+<style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}
+.ga{visibility:hidden;animation:ga 7s infinite steps(1)}
+.gb{visibility:hidden;animation:gb 7s infinite steps(1)}
+@keyframes ga{0%,90%{visibility:hidden}91%{visibility:visible;transform:translateX(-12px)}92.5%{transform:translateX(9px)}94%,100%{visibility:hidden}}
+@keyframes gb{0%,91.5%{visibility:hidden}92%{visibility:visible;transform:translateX(14px)}93.5%{transform:translateX(-6px)}94.5%,100%{visibility:hidden}}
+.bk{animation:bk 1.4s infinite steps(1)}@keyframes bk{50%{visibility:hidden}}</style>
+<polygon points="0,0 824,0 850,26 850,270 26,270 0,244" fill="#0b0b10" stroke="#2a2a3a"/>
+  <polygon points="0,0 20,0 0,20" fill="#ff2a55"/>
+  <polygon points="850,270 830,270 850,250" fill="#00e5ff"/>
+  <path d="M824,0 L850,26 M0,244 L26,270" stroke="#b026ff" stroke-width="4"/>
+  <text x="64" y="34" font-size="10" fill="#6e7390" letter-spacing="2">// PROFILE.README</text>
+  <rect class="bk" x="50" y="27" width="7" height="7" fill="#ff2a55"/>
+  <text x="794" y="34" font-size="10" fill="#6e7390" letter-spacing="2" text-anchor="end">BUILD 2026.12</text>
+  <path d="M46,62 H54 M50,62 V142 M46,142 H54" stroke="#6e7390"/>
+  <text x="40" y="106" font-size="9" fill="#6e7390" text-anchor="end">80</text>
+  <path transform="translate(69,67)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#ff2a55" fill-rule="evenodd"/>
+  <path transform="translate(64,62)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#e9edf2" fill-rule="evenodd"/>
+  <polygon points="612,62 646,62 646,78 640,84 612,84" fill="#ff2a55"/>
+  <text x="628" y="78" font-size="12" font-weight="700" fill="#0b0b10" text-anchor="middle">FR</text>
+  
+  <clipPath id="c1"><rect x="0" y="76" width="850" height="12"/></clipPath>
+  <g clip-path="url(#c1)"><g class="ga">
+    <rect x="-40" y="76" width="930" height="12" fill="#0b0b10"/>
+    <path transform="translate(69,67)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#00e5ff" fill-rule="evenodd"/>
+    <path transform="translate(64,62)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#e9edf2" fill-rule="evenodd"/>
+  </g></g>
+  
+  <clipPath id="c2"><rect x="0" y="114" width="850" height="9"/></clipPath>
+  <g clip-path="url(#c2)"><g class="gb">
+    <rect x="-40" y="114" width="930" height="9" fill="#0b0b10"/>
+    <path transform="translate(69,67)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#00e5ff" fill-rule="evenodd"/>
+    <path transform="translate(64,62)" d="M14,0 L56,0 L56,14 L20,14 L14,20 L14,66 L56,66 L42,80 L0,80 L0,14Z M68,0 L82,0 L96,22 L110,0 L124,0 L103,34 L103,80 L89,80 L89,34Z M136,0 L180,0 L192,12 L192,34 L186,40 L192,46 L192,68 L180,80 L136,80Z M150,14 L178,14 L178,33 L150,33Z M150,47 L178,47 L178,66 L150,66Z M218,0 L260,0 L260,14 L224,14 L218,20 L218,33 L252,33 L244,47 L218,47 L218,66 L260,66 L246,80 L204,80 L204,14Z M272,0 L316,0 L328,12 L328,47 L310,47 L328,80 L314,80 L296,47 L286,47 L286,80 L272,80Z M286,14 L314,14 L314,33 L286,33Z M354,0 L396,0 L396,66 L382,80 L340,80 L340,14Z M360,14 L382,14 L382,60 L376,66 L354,66 L354,20Z M408,14 L422,0 L450,46 L450,0 L464,0 L464,66 L450,80 L422,34 L422,80 L408,80Z M490,0 L532,0 L532,14 L496,14 L490,20 L490,33 L524,33 L516,47 L490,47 L490,66 L532,66 L518,80 L476,80 L476,14Z" fill="#e9edf2" fill-rule="evenodd"/>
+  </g></g>
+  <text x="64" y="188" font-size="13" letter-spacing="2.5" font-weight="700"><tspan fill="#e9edf2">OFFENSIVE SECURITY</tspan><tspan fill="#ff2a55">  /  </tspan><tspan fill="#e9edf2">REVERSE ENGINEERING</tspan><tspan fill="#ff2a55">  /  </tspan><tspan fill="#e9edf2">BINARY EXPLOITATION</tspan></text>
+  
+  <polygon points="742,64 782,104 742,144 702,104" fill="none" stroke="#00e5ff" stroke-width="2"/>
+  <polygon points="742,95 751,104 742,113 733,104" fill="#ff2a55"/>
+  <path d="M680,104 H724 M760,104 H804 M742,42 V86 M742,122 V166" stroke="#e9edf2" stroke-width="1.5"/>
+  <path d="M680,99 V109 M804,99 V109 M737,42 H747 M737,166 H747" stroke="#e9edf2" stroke-width="1.5"/>
+  <text x="750" y="162" font-size="9" fill="#6e7390">X0742 Y0104</text>
+  <path d="M64,232 H794" stroke="#2a2a3a"/><path d="M64,232 V223" stroke="#6e7390"/><text x="67" y="246" font-size="9" fill="#6e7390">0x000</text><path d="M80,232 V228" stroke="#2a2a3a"/><path d="M96,232 V228" stroke="#2a2a3a"/><path d="M112,232 V228" stroke="#2a2a3a"/><path d="M128,232 V223" stroke="#6e7390"/><text x="131" y="246" font-size="9" fill="#6e7390">0x100</text><path d="M144,232 V228" stroke="#2a2a3a"/><path d="M160,232 V228" stroke="#2a2a3a"/><path d="M176,232 V228" stroke="#2a2a3a"/><path d="M192,232 V223" stroke="#6e7390"/><text x="195" y="246" font-size="9" fill="#6e7390">0x200</text><path d="M208,232 V228" stroke="#2a2a3a"/><path d="M224,232 V228" stroke="#2a2a3a"/><path d="M240,232 V228" stroke="#2a2a3a"/><path d="M256,232 V223" stroke="#6e7390"/><text x="259" y="246" font-size="9" fill="#6e7390">0x300</text><path d="M272,232 V228" stroke="#2a2a3a"/><path d="M288,232 V228" stroke="#2a2a3a"/><path d="M304,232 V228" stroke="#2a2a3a"/><path d="M320,232 V223" stroke="#6e7390"/><text x="323" y="246" font-size="9" fill="#6e7390">0x400</text><path d="M336,232 V228" stroke="#2a2a3a"/><path d="M352,232 V228" stroke="#2a2a3a"/><path d="M368,232 V228" stroke="#2a2a3a"/><path d="M384,232 V223" stroke="#6e7390"/><text x="387" y="246" font-size="9" fill="#6e7390">0x500</text><path d="M400,232 V228" stroke="#2a2a3a"/><path d="M416,232 V228" stroke="#2a2a3a"/><path d="M432,232 V228" stroke="#2a2a3a"/><path d="M448,232 V223" stroke="#6e7390"/><text x="451" y="246" font-size="9" fill="#6e7390">0x600</text><path d="M464,232 V228" stroke="#2a2a3a"/><path d="M480,232 V228" stroke="#2a2a3a"/><path d="M496,232 V228" stroke="#2a2a3a"/><path d="M512,232 V223" stroke="#6e7390"/><text x="515" y="246" font-size="9" fill="#6e7390">0x700</text><path d="M528,232 V228" stroke="#2a2a3a"/><path d="M544,232 V228" stroke="#2a2a3a"/><path d="M560,232 V228" stroke="#2a2a3a"/><path d="M576,232 V223" stroke="#6e7390"/><text x="579" y="246" font-size="9" fill="#6e7390">0x800</text><path d="M592,232 V228" stroke="#2a2a3a"/><path d="M608,232 V228" stroke="#2a2a3a"/><path d="M624,232 V228" stroke="#2a2a3a"/><path d="M640,232 V223" stroke="#6e7390"/><text x="643" y="246" font-size="9" fill="#6e7390">0x900</text><path d="M656,232 V228" stroke="#2a2a3a"/><path d="M672,232 V228" stroke="#2a2a3a"/><path d="M688,232 V228" stroke="#2a2a3a"/><path d="M704,232 V223" stroke="#6e7390"/><text x="707" y="246" font-size="9" fill="#6e7390">0xA00</text><path d="M720,232 V228" stroke="#2a2a3a"/><path d="M736,232 V228" stroke="#2a2a3a"/><path d="M752,232 V228" stroke="#2a2a3a"/><path d="M768,232 V223" stroke="#6e7390"/><text x="771" y="246" font-size="9" fill="#6e7390">0xB00</text><path d="M784,232 V228" stroke="#2a2a3a"/>
 </svg>

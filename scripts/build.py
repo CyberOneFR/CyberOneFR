@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Génère tous les SVG du profil dans assets/.
+
+    python3 scripts/build.py
+
+Règles de DA : formes anguleuses, couleurs pleines, aucun flou, aucune transparence.
+Le logotype est dessiné en polygones : il ne dépend d'aucune police installée.
+"""
+from pathlib import Path
+
+OUT = Path(__file__).resolve().parent.parent / "assets"
+
+# ── Palette (opaque uniquement) ────────────────────────────────────────────
+BG, PANEL, LINE = "#0b0b10", "#11111a", "#2a2a3a"
+DIM, TXT = "#6e7390", "#e9edf2"
+RED, CYAN, VIO = "#ff2a55", "#00e5ff", "#b026ff"
+MONO = "'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace"
+
+
+def d(*polys):
+    """Polygones -> attribut d (evenodd pour les trous)."""
+    return " ".join("M" + " L".join(f"{x:g},{y:g}" for x, y in p) + "Z" for p in polys)
+
+
+def pts(p):
+    return " ".join(f"{x:g},{y:g}" for x, y in p)
+
+
+def svg(w, h, body, label, style=""):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
+            f'role="img" aria-label="{label}">\n<style>text{{font-family:{MONO}}}{style}</style>\n{body}\n</svg>\n')
+
+
+# ── Logotype : glyphes 56×80, trait 14 ─────────────────────────────────────
+GLYPHS = {
+    "C": [[(14, 0), (56, 0), (56, 14), (20, 14), (14, 20), (14, 66), (56, 66), (42, 80), (0, 80), (0, 14)]],
+    "Y": [[(0, 0), (14, 0), (28, 22), (42, 0), (56, 0), (35, 34), (35, 80), (21, 80), (21, 34)]],
+    "B": [[(0, 0), (44, 0), (56, 12), (56, 34), (50, 40), (56, 46), (56, 68), (44, 80), (0, 80)],
+          [(14, 14), (42, 14), (42, 33), (14, 33)], [(14, 47), (42, 47), (42, 66), (14, 66)]],
+    "E": [[(14, 0), (56, 0), (56, 14), (20, 14), (14, 20), (14, 33), (48, 33), (40, 47), (14, 47),
+           (14, 66), (56, 66), (42, 80), (0, 80), (0, 14)]],
+    "R": [[(0, 0), (44, 0), (56, 12), (56, 47), (38, 47), (56, 80), (42, 80), (24, 47), (14, 47),
+           (14, 80), (0, 80)], [(14, 14), (42, 14), (42, 33), (14, 33)]],
+    "O": [[(14, 0), (56, 0), (56, 66), (42, 80), (0, 80), (0, 14)],
+          [(20, 14), (42, 14), (42, 60), (36, 66), (14, 66), (14, 20)]],
+    "N": [[(0, 14), (14, 0), (42, 46), (42, 0), (56, 0), (56, 66), (42, 80), (14, 34), (14, 80), (0, 80)]],
+}
+GW, GH, GAP = 56, 80, 12
+
+
+def wordmark(word):
+    polys = []
+    for i, ch in enumerate(word):
+        dx = i * (GW + GAP)
+        polys += [[(x + dx, y) for x, y in p] for p in GLYPHS[ch]]
+    return d(*polys), len(word) * (GW + GAP) - GAP
+
+
+# ── Bannière ───────────────────────────────────────────────────────────────
+def banner():
+    W, H = 850, 270
+    path, ww = wordmark("CYBERONE")
+    X, Y = 64, 62
+
+    # règle graduée en bas
+    ruler = [f'<path d="M{X},232 H794" stroke="{LINE}"/>']
+    for i, x in enumerate(range(X, 795, 16)):
+        big = i % 4 == 0
+        ruler.append(f'<path d="M{x},232 V{232 - (9 if big else 4)}" stroke="{DIM if big else LINE}"/>')
+        if big:
+            ruler.append(f'<text x="{x + 3}" y="246" font-size="9" fill="{DIM}">0x{(x - X) * 4:03X}</text>')
+
+    # réticule (droite)
+    cx, cy = 742, 104
+    reticle = f'''
+  <polygon points="{pts([(cx, cy - 40), (cx + 40, cy), (cx, cy + 40), (cx - 40, cy)])}" fill="none" stroke="{CYAN}" stroke-width="2"/>
+  <polygon points="{pts([(cx, cy - 9), (cx + 9, cy), (cx, cy + 9), (cx - 9, cy)])}" fill="{RED}"/>
+  <path d="M{cx - 62},{cy} H{cx - 18} M{cx + 18},{cy} H{cx + 62} M{cx},{cy - 62} V{cy - 18} M{cx},{cy + 18} V{cy + 62}" stroke="{TXT}" stroke-width="1.5"/>
+  <path d="M{cx - 62},{cy - 5} V{cy + 5} M{cx + 62},{cy - 5} V{cy + 5} M{cx - 5},{cy - 62} H{cx + 5} M{cx - 5},{cy + 62} H{cx + 5}" stroke="{TXT}" stroke-width="1.5"/>
+  <text x="{cx + 8}" y="{cy + 58}" font-size="9" fill="{DIM}">X{cx:04d} Y{cy:04d}</text>'''
+
+    # bande de glitch : coupe nette, décalage horizontal, aucune transparence
+    def band(cid, y0, h, cls):
+        return f'''
+  <clipPath id="{cid}"><rect x="0" y="{Y + y0}" width="{W}" height="{h}"/></clipPath>
+  <g clip-path="url(#{cid})"><g class="{cls}">
+    <rect x="-40" y="{Y + y0}" width="{W + 80}" height="{h}" fill="{BG}"/>
+    <path transform="translate({X + 5},{Y + 5})" d="{path}" fill="{CYAN}" fill-rule="evenodd"/>
+    <path transform="translate({X},{Y})" d="{path}" fill="{TXT}" fill-rule="evenodd"/>
+  </g></g>'''
+
+    fr_x = X + ww + 16
+    tag = "OFFENSIVE SECURITY", "REVERSE ENGINEERING", "BINARY EXPLOITATION"
+    sep = f'<tspan fill="{RED}">  /  </tspan>'
+    tagline = sep.join(f'<tspan fill="{TXT}">{t}</tspan>' for t in tag)
+
+    style = """
+.ga{visibility:hidden;animation:ga 7s infinite steps(1)}
+.gb{visibility:hidden;animation:gb 7s infinite steps(1)}
+@keyframes ga{0%,90%{visibility:hidden}91%{visibility:visible;transform:translateX(-12px)}92.5%{transform:translateX(9px)}94%,100%{visibility:hidden}}
+@keyframes gb{0%,91.5%{visibility:hidden}92%{visibility:visible;transform:translateX(14px)}93.5%{transform:translateX(-6px)}94.5%,100%{visibility:hidden}}
+.bk{animation:bk 1.4s infinite steps(1)}@keyframes bk{50%{visibility:hidden}}"""
+
+    body = f'''<polygon points="{pts([(0, 0), (W - 26, 0), (W, 26), (W, H), (26, H), (0, H - 26)])}" fill="{BG}" stroke="{LINE}"/>
+  <polygon points="0,0 20,0 0,20" fill="{RED}"/>
+  <polygon points="{W},{H} {W - 20},{H} {W},{H - 20}" fill="{CYAN}"/>
+  <path d="M{W - 26},0 L{W},26 M0,{H - 26} L26,{H}" stroke="{VIO}" stroke-width="4"/>
+  <text x="{X}" y="34" font-size="10" fill="{DIM}" letter-spacing="2">// PROFILE.README</text>
+  <rect class="bk" x="{X - 14}" y="27" width="7" height="7" fill="{RED}"/>
+  <text x="794" y="34" font-size="10" fill="{DIM}" letter-spacing="2" text-anchor="end">BUILD 2026.12</text>
+  <path d="M{X - 18},{Y} H{X - 10} M{X - 14},{Y} V{Y + GH} M{X - 18},{Y + GH} H{X - 10}" stroke="{DIM}"/>
+  <text x="{X - 24}" y="{Y + 44}" font-size="9" fill="{DIM}" text-anchor="end">80</text>
+  <path transform="translate({X + 5},{Y + 5})" d="{path}" fill="{RED}" fill-rule="evenodd"/>
+  <path transform="translate({X},{Y})" d="{path}" fill="{TXT}" fill-rule="evenodd"/>
+  <polygon points="{pts([(fr_x, Y), (fr_x + 34, Y), (fr_x + 34, Y + 16), (fr_x + 28, Y + 22), (fr_x, Y + 22)])}" fill="{RED}"/>
+  <text x="{fr_x + 16}" y="{Y + 16}" font-size="12" font-weight="700" fill="{BG}" text-anchor="middle">FR</text>
+  {band("c1", 14, 12, "ga")}
+  {band("c2", 52, 9, "gb")}
+  <text x="{X}" y="188" font-size="13" letter-spacing="2.5" font-weight="700">{tagline}</text>
+  {reticle}
+  {"".join(ruler)}'''
+    return svg(W, H, body, "CyberOne — offensive security, reverse engineering, binary exploitation", style)
+
+
+# ── En-têtes de section ────────────────────────────────────────────────────
+def header(num, title):
+    W, H = 850, 48
+    tx = 64
+    line_x = tx + len(title) * 15 + 18
+    ticks = "".join(f'<path d="M{x},20 V28" stroke="{LINE}"/>' for x in range(line_x + 32, 820, 32))
+    body = f'''<polygon points="0,8 50,8 42,40 0,40" fill="{RED}"/>
+  <text x="21" y="30" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle">{num}</text>
+  <text x="{tx}" y="31" font-size="18" font-weight="700" fill="{TXT}" letter-spacing="4">{title}</text>
+  <path d="M{line_x},24 H826" stroke="{LINE}"/>{ticks}
+  <polygon points="830,17 846,24 830,31" fill="{VIO}"/>'''
+    return svg(W, H, body, f"{num} {title}")
+
+
+# ── Focus : offensif ∩ reverse = binary exploitation ───────────────────────
+def focus():
+    W, H, PH = 850, 146, 122
+    L, R = (0, 410), (440, 850)
+
+    def panel(x0, x1, color, name, idx, item, chamfer_left):
+        if chamfer_left:
+            shape = [(x0 + 18, 0), (x1, 0), (x1, PH), (x0, PH), (x0, 18)]
+            bar = [(x0 + 18, 0), (x1, 0), (x1, 5), (x0 + 13, 5)]
+        else:
+            shape = [(x0, 0), (x1, 0), (x1, PH - 18), (x1 - 18, PH), (x0, PH)]
+            bar = [(x0, 0), (x1, 0), (x1, 5), (x0, 5)]
+        return f'''<polygon points="{pts(shape)}" fill="{PANEL}" stroke="{LINE}"/>
+  <polygon points="{pts(bar)}" fill="{color}"/>
+  <text x="{x0 + 26}" y="38" font-size="13" font-weight="700" fill="{color}" letter-spacing="3">{name}</text>
+  <text x="{x1 - 22}" y="38" font-size="10" fill="{DIM}" text-anchor="end">{idx}</text>
+  <path d="M{x0 + 26},52 H{x1 - 22}" stroke="{LINE}"/>
+  <rect x="{x0 + 26}" y="76" width="8" height="8" fill="{color}"/>
+  <text x="{x0 + 46}" y="85" font-size="16" fill="{TXT}">{item}</text>'''
+
+    bridge = [(222, 104), (640, 104), (628, 142), (210, 142)]
+    body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", "Privilege escalation", True)}
+  {panel(*R, CYAN, "REVERSE", "0x02", "ELF / PE analysis", False)}
+  <polygon points="{pts(bridge)}" fill="{VIO}"/>
+  <text x="425" y="128" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
+    return svg(W, H, body, "Focus: Offensive (privilege escalation), Reverse (ELF/PE analysis), both: binary exploitation")
+
+
+# ── Loadout ────────────────────────────────────────────────────────────────
+LOADOUT = [
+    ("LANG", CYAN, ["C", "C++", "Python", "Bash"]),
+    ("DEBUG", RED, ["GDB", "Ghidra"]),
+    ("ENV", VIO, ["Linux"]),
+]
+
+
+def loadout():
+    W, ROW = 850, 46
+    H = ROW * len(LOADOUT) - 8
+    out = []
+    for r, (group, color, items) in enumerate(LOADOUT):
+        y = r * ROW
+        out.append(f'<text x="0" y="{y + 24}" font-size="11" fill="{DIM}" letter-spacing="2">{group}</text>')
+        out.append(f'<path d="M64,{y + 19} H84" stroke="{LINE}"/>')
+        x = 96
+        for it in items:
+            w = len(it) * 9 + 44
+            shape = [(x, y), (x + w - 10, y), (x + w, y + 10), (x + w, y + 38), (x + 10, y + 38), (x, y + 28)]
+            out.append(f'<polygon points="{pts(shape)}" fill="{PANEL}" stroke="{LINE}"/>')
+            out.append(f'<polygon points="{pts([(x, y), (x + 8, y), (x + 8, y + 36), (x, y + 28)])}" fill="{color}"/>')
+            out.append(f'<text x="{x + 22}" y="{y + 24}" font-size="15" font-weight="700" fill="{TXT}">{it}</text>')
+            x += w + 10
+    label = "Loadout: " + ", ".join(i for _, _, items in LOADOUT for i in items)
+    return svg(W, H, "\n  ".join(out), label)
+
+
+# ── Bouton Root-Me ─────────────────────────────────────────────────────────
+def rootme():
+    W, H = 360, 56
+    body = f'''<polygon points="{pts([(0, 0), (W - 16, 0), (W, 16), (W, H), (16, H), (0, H - 16)])}" fill="{PANEL}" stroke="{LINE}"/>
+  <polygon points="0,0 56,0 56,{H} 16,{H} 0,{H - 16}" fill="{RED}"/>
+  <polygon points="22,18 38,28 22,38" fill="{BG}"/>
+  <text x="74" y="25" font-size="10" fill="{DIM}" letter-spacing="2">ROOT-ME</text>
+  <text x="74" y="43" font-size="15" font-weight="700" fill="{TXT}">root-me.org/CyberOne</text>
+  <path d="M{W - 16},0 L{W},16" stroke="{CYAN}" stroke-width="4"/>'''
+    return svg(W, H, body, "Root-Me: CyberOne")
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True)
+    files = {
+        "banner.svg": banner(),
+        "h-focus.svg": header("01", "FOCUS"),
+        "focus.svg": focus(),
+        "h-loadout.svg": header("02", "LOADOUT"),
+        "loadout.svg": loadout(),
+        "h-contact.svg": header("03", "CONTACT"),
+        "rootme.svg": rootme(),
+    }
+    for name, content in files.items():
+        (OUT / name).write_text(content, encoding="utf-8")
+        print("wrote", OUT / name)
