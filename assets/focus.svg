@@ -1,76 +1,77 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="224" viewBox="0 0 850 224" role="img" aria-label="Focus: Offensive (ESCALATE: Privesc, Kernel, Sandbox escape; MEMORY: Stack, Heap; TECHNIQUE: ROP, BROP, Race condition; CRAFT: Manual shellcoding), Reverse (FORMAT: ELF, PE, APK; ARCH: x86-64, ARM, MIPS; ENGINE: Unity Mono, Unity IL2CPP, Godot), both: binary exploitation">
 <style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}</style>
-<polygon points="18,0 413,0 413,198 0,198 0,18" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="18,0 413,0 413,5 13,5" fill="#ff2a55"/>
-  <text x="26" y="38" font-size="13" font-weight="700" fill="#ff2a55" letter-spacing="3">OFFENSIVE</text>
-  <text x="391" y="38" font-size="10" fill="#6e7390" text-anchor="end">0x01</text>
-  <path d="M26,52 H391" stroke="#2a2a3a"/>
-  <text x="26" y="80" font-size="10" fill="#6e7390" letter-spacing="2">ESCALATE</text>
-  <polygon points="104,64 172,64 179,71 179,87 111,87 104,80" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="104,64 108,64 108,84 104,80" fill="#ff2a55"/>
-  <text x="117" y="80" font-size="12" font-weight="700" fill="#e9edf2">Privesc</text>
-  <polygon points="187,64 248,64 255,71 255,87 194,87 187,80" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="187,64 191,64 191,84 187,80" fill="#ff2a55"/>
-  <text x="200" y="80" font-size="12" font-weight="700" fill="#e9edf2">Kernel</text>
-  <polygon points="263,64 384,64 391,71 391,87 270,87 263,80" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="263,64 267,64 267,84 263,80" fill="#ff2a55"/>
-  <text x="276" y="80" font-size="12" font-weight="700" fill="#e9edf2">Sandbox escape</text>
-  <text x="26" y="110" font-size="10" fill="#6e7390" letter-spacing="2">MEMORY</text>
-  <polygon points="104,94 157,94 164,101 164,117 111,117 104,110" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="104,94 108,94 108,114 104,110" fill="#ff2a55"/>
-  <text x="117" y="110" font-size="12" font-weight="700" fill="#e9edf2">Stack</text>
-  <polygon points="172,94 217,94 224,101 224,117 179,117 172,110" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="172,94 176,94 176,114 172,110" fill="#ff2a55"/>
-  <text x="185" y="110" font-size="12" font-weight="700" fill="#e9edf2">Heap</text>
-  <text x="26" y="140" font-size="10" fill="#6e7390" letter-spacing="2">TECHNIQUE</text>
-  <polygon points="104,124 142,124 149,131 149,147 111,147 104,140" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="104,124 108,124 108,144 104,140" fill="#ff2a55"/>
-  <text x="117" y="140" font-size="12" font-weight="700" fill="#e9edf2">ROP</text>
-  <polygon points="157,124 202,124 209,131 209,147 164,147 157,140" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="157,124 161,124 161,144 157,140" fill="#ff2a55"/>
-  <text x="170" y="140" font-size="12" font-weight="700" fill="#e9edf2">BROP</text>
-  <polygon points="217,124 338,124 345,131 345,147 224,147 217,140" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="217,124 221,124 221,144 217,140" fill="#ff2a55"/>
-  <text x="230" y="140" font-size="12" font-weight="700" fill="#e9edf2">Race condition</text>
-  <text x="26" y="170" font-size="10" fill="#6e7390" letter-spacing="2">CRAFT</text>
-  <polygon points="104,154 256,154 263,161 263,177 111,177 104,170" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="104,154 108,154 108,174 104,170" fill="#ff2a55"/>
-  <text x="117" y="170" font-size="12" font-weight="700" fill="#e9edf2">Manual shellcoding</text>
-  <polygon points="437,0 850,0 850,180 832,198 437,198" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="437,0 850,0 850,5 437,5" fill="#00e5ff"/>
-  <text x="463" y="38" font-size="13" font-weight="700" fill="#00e5ff" letter-spacing="3">REVERSE</text>
-  <text x="828" y="38" font-size="10" fill="#6e7390" text-anchor="end">0x02</text>
-  <path d="M463,52 H828" stroke="#2a2a3a"/>
-  <text x="463" y="80" font-size="10" fill="#6e7390" letter-spacing="2">FORMAT</text>
-  <polygon points="541,64 579,64 586,71 586,87 548,87 541,80" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="541,64 545,64 545,84 541,80" fill="#00e5ff"/>
-  <text x="554" y="80" font-size="12" font-weight="700" fill="#e9edf2">ELF</text>
-  <polygon points="594,64 624,64 631,71 631,87 601,87 594,80" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="594,64 598,64 598,84 594,80" fill="#00e5ff"/>
-  <text x="607" y="80" font-size="12" font-weight="700" fill="#e9edf2">PE</text>
-  <polygon points="639,64 677,64 684,71 684,87 646,87 639,80" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="639,64 643,64 643,84 639,80" fill="#00e5ff"/>
-  <text x="652" y="80" font-size="12" font-weight="700" fill="#e9edf2">APK</text>
-  <text x="463" y="110" font-size="10" fill="#6e7390" letter-spacing="2">ARCH</text>
-  <polygon points="541,94 602,94 609,101 609,117 548,117 541,110" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="541,94 545,94 545,114 541,110" fill="#00e5ff"/>
-  <text x="554" y="110" font-size="12" font-weight="700" fill="#e9edf2">x86-64</text>
-  <polygon points="617,94 655,94 662,101 662,117 624,117 617,110" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="617,94 621,94 621,114 617,110" fill="#00e5ff"/>
-  <text x="630" y="110" font-size="12" font-weight="700" fill="#e9edf2">ARM</text>
-  <polygon points="670,94 715,94 722,101 722,117 677,117 670,110" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="670,94 674,94 674,114 670,110" fill="#00e5ff"/>
-  <text x="683" y="110" font-size="12" font-weight="700" fill="#e9edf2">MIPS</text>
-  <text x="463" y="140" font-size="10" fill="#6e7390" letter-spacing="2">ENGINE</text>
-  <polygon points="541,124 632,124 639,131 639,147 548,147 541,140" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="541,124 545,124 545,144 541,140" fill="#00e5ff"/>
-  <text x="554" y="140" font-size="12" font-weight="700" fill="#e9edf2">Unity Mono</text>
-  <polygon points="647,124 753,124 760,131 760,147 654,147 647,140" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="647,124 651,124 651,144 647,140" fill="#00e5ff"/>
-  <text x="660" y="140" font-size="12" font-weight="700" fill="#e9edf2">Unity IL2CPP</text>
-  <polygon points="768,124 821,124 828,131 828,147 775,147 768,140" fill="#0b0b10" stroke="#2a2a3a"/>
-  <polygon points="768,124 772,124 772,144 768,140" fill="#00e5ff"/>
-  <text x="781" y="140" font-size="12" font-weight="700" fill="#e9edf2">Godot</text>
-  <polygon points="272,182 590,182 578,220 260,220" fill="#b026ff"/>
-  <text x="425" y="206" font-size="15" font-weight="700" fill="#0b0b10" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>
+<polygon points="18,0 413,0 413,198 0,198 0,18" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="18,0 413,0 413,5 13,5" fill="#a3223a"/>
+  <text x="26" y="38" font-size="13" font-weight="700" fill="#c4495d" letter-spacing="3">OFFENSIVE</text>
+  <text x="391" y="38" font-size="10" fill="#4c5062" text-anchor="end">0x01</text>
+  <path d="M26,52 H391" stroke="#1a1b23"/>
+  <text x="26" y="80" font-size="10" fill="#4c5062" letter-spacing="2">ESCALATE</text>
+  <polygon points="104,64 172,64 179,71 179,87 111,87 104,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,64 108,64 108,84 104,80" fill="#a3223a"/>
+  <text x="117" y="80" font-size="12" font-weight="700" fill="#c3c7d1">Privesc</text>
+  <polygon points="187,64 248,64 255,71 255,87 194,87 187,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="187,64 191,64 191,84 187,80" fill="#a3223a"/>
+  <text x="200" y="80" font-size="12" font-weight="700" fill="#c3c7d1">Kernel</text>
+  <polygon points="263,64 384,64 391,71 391,87 270,87 263,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="263,64 267,64 267,84 263,80" fill="#a3223a"/>
+  <text x="276" y="80" font-size="12" font-weight="700" fill="#c3c7d1">Sandbox escape</text>
+  <text x="26" y="110" font-size="10" fill="#4c5062" letter-spacing="2">MEMORY</text>
+  <polygon points="104,94 157,94 164,101 164,117 111,117 104,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,94 108,94 108,114 104,110" fill="#a3223a"/>
+  <text x="117" y="110" font-size="12" font-weight="700" fill="#c3c7d1">Stack</text>
+  <polygon points="172,94 217,94 224,101 224,117 179,117 172,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="172,94 176,94 176,114 172,110" fill="#a3223a"/>
+  <text x="185" y="110" font-size="12" font-weight="700" fill="#c3c7d1">Heap</text>
+  <text x="26" y="140" font-size="10" fill="#4c5062" letter-spacing="2">TECHNIQUE</text>
+  <polygon points="104,124 142,124 149,131 149,147 111,147 104,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,124 108,124 108,144 104,140" fill="#a3223a"/>
+  <text x="117" y="140" font-size="12" font-weight="700" fill="#c3c7d1">ROP</text>
+  <polygon points="157,124 202,124 209,131 209,147 164,147 157,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="157,124 161,124 161,144 157,140" fill="#a3223a"/>
+  <text x="170" y="140" font-size="12" font-weight="700" fill="#c3c7d1">BROP</text>
+  <polygon points="217,124 338,124 345,131 345,147 224,147 217,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="217,124 221,124 221,144 217,140" fill="#a3223a"/>
+  <text x="230" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Race condition</text>
+  <text x="26" y="170" font-size="10" fill="#4c5062" letter-spacing="2">CRAFT</text>
+  <polygon points="104,154 256,154 263,161 263,177 111,177 104,170" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="104,154 108,154 108,174 104,170" fill="#a3223a"/>
+  <text x="117" y="170" font-size="12" font-weight="700" fill="#c3c7d1">Manual shellcoding</text>
+  <polygon points="437,0 850,0 850,180 832,198 437,198" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="437,0 850,0 850,5 437,5" fill="#2a4a96"/>
+  <text x="463" y="38" font-size="13" font-weight="700" fill="#5b79c2" letter-spacing="3">REVERSE</text>
+  <text x="828" y="38" font-size="10" fill="#4c5062" text-anchor="end">0x02</text>
+  <path d="M463,52 H828" stroke="#1a1b23"/>
+  <text x="463" y="80" font-size="10" fill="#4c5062" letter-spacing="2">FORMAT</text>
+  <polygon points="541,64 579,64 586,71 586,87 548,87 541,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="541,64 545,64 545,84 541,80" fill="#2a4a96"/>
+  <text x="554" y="80" font-size="12" font-weight="700" fill="#c3c7d1">ELF</text>
+  <polygon points="594,64 624,64 631,71 631,87 601,87 594,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="594,64 598,64 598,84 594,80" fill="#2a4a96"/>
+  <text x="607" y="80" font-size="12" font-weight="700" fill="#c3c7d1">PE</text>
+  <polygon points="639,64 677,64 684,71 684,87 646,87 639,80" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="639,64 643,64 643,84 639,80" fill="#2a4a96"/>
+  <text x="652" y="80" font-size="12" font-weight="700" fill="#c3c7d1">APK</text>
+  <text x="463" y="110" font-size="10" fill="#4c5062" letter-spacing="2">ARCH</text>
+  <polygon points="541,94 602,94 609,101 609,117 548,117 541,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="541,94 545,94 545,114 541,110" fill="#2a4a96"/>
+  <text x="554" y="110" font-size="12" font-weight="700" fill="#c3c7d1">x86-64</text>
+  <polygon points="617,94 655,94 662,101 662,117 624,117 617,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="617,94 621,94 621,114 617,110" fill="#2a4a96"/>
+  <text x="630" y="110" font-size="12" font-weight="700" fill="#c3c7d1">ARM</text>
+  <polygon points="670,94 715,94 722,101 722,117 677,117 670,110" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="670,94 674,94 674,114 670,110" fill="#2a4a96"/>
+  <text x="683" y="110" font-size="12" font-weight="700" fill="#c3c7d1">MIPS</text>
+  <text x="463" y="140" font-size="10" fill="#4c5062" letter-spacing="2">ENGINE</text>
+  <polygon points="541,124 632,124 639,131 639,147 548,147 541,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="541,124 545,124 545,144 541,140" fill="#2a4a96"/>
+  <text x="554" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Unity Mono</text>
+  <polygon points="647,124 753,124 760,131 760,147 654,147 647,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="647,124 651,124 651,144 647,140" fill="#2a4a96"/>
+  <text x="660" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Unity IL2CPP</text>
+  <polygon points="768,124 821,124 828,131 828,147 775,147 768,140" fill="#050507" stroke="#1a1b23"/>
+  <polygon points="768,124 772,124 772,144 768,140" fill="#2a4a96"/>
+  <text x="781" y="140" font-size="12" font-weight="700" fill="#c3c7d1">Godot</text>
+  <polygon points="272,182 434,182 416,220 260,220" fill="#a3223a"/>
+  <polygon points="434,182 590,182 578,220 416,220" fill="#2a4a96"/>
+  <text x="425" y="206" font-size="15" font-weight="700" fill="#c3c7d1" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>
 </svg>

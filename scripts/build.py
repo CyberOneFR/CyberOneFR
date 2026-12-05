@@ -11,9 +11,11 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "assets"
 
 # ── Palette (opaque uniquement) ────────────────────────────────────────────
-BG, PANEL, LINE = "#0b0b10", "#11111a", "#2a2a3a"
-DIM, TXT = "#6e7390", "#e9edf2"
-RED, CYAN, VIO = "#ff2a55", "#00e5ff", "#b026ff"
+BG, PANEL, LINE = "#050507", "#0a0a0e", "#1a1b23"
+DIM, TXT = "#4c5062", "#c3c7d1"
+RED, BLUE = "#a3223a", "#2a4a96"   # rouge sombre = offensif, bleu profond = reverse
+NEUT = "#5b6072"                   # accent neutre = commun aux deux
+TINT = {RED: "#c4495d", BLUE: "#5b79c2"}  # mêmes teintes, éclaircies pour le texte
 MONO = "'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace"
 
 
@@ -73,7 +75,7 @@ def banner():
     # réticule (droite)
     cx, cy = 742, 104
     reticle = f'''
-  <polygon points="{pts([(cx, cy - 40), (cx + 40, cy), (cx, cy + 40), (cx - 40, cy)])}" fill="none" stroke="{CYAN}" stroke-width="2"/>
+  <polygon points="{pts([(cx, cy - 40), (cx + 40, cy), (cx, cy + 40), (cx - 40, cy)])}" fill="none" stroke="{BLUE}" stroke-width="2"/>
   <polygon points="{pts([(cx, cy - 9), (cx + 9, cy), (cx, cy + 9), (cx - 9, cy)])}" fill="{RED}"/>
   <path d="M{cx - 62},{cy} H{cx - 18} M{cx + 18},{cy} H{cx + 62} M{cx},{cy - 62} V{cy - 18} M{cx},{cy + 18} V{cy + 62}" stroke="{TXT}" stroke-width="1.5"/>
   <path d="M{cx - 62},{cy - 5} V{cy + 5} M{cx + 62},{cy - 5} V{cy + 5} M{cx - 5},{cy - 62} H{cx + 5} M{cx - 5},{cy + 62} H{cx + 5}" stroke="{TXT}" stroke-width="1.5"/>
@@ -85,7 +87,7 @@ def banner():
   <clipPath id="{cid}"><rect x="0" y="{Y + y0}" width="{W}" height="{h}"/></clipPath>
   <g clip-path="url(#{cid})"><g class="{cls}">
     <rect x="-40" y="{Y + y0}" width="{W + 80}" height="{h}" fill="{BG}"/>
-    <path transform="translate({X + 5},{Y + 5})" d="{path}" fill="{CYAN}" fill-rule="evenodd"/>
+    <path transform="translate({X + 5},{Y + 5})" d="{path}" fill="{BLUE}" fill-rule="evenodd"/>
     <path transform="translate({X},{Y})" d="{path}" fill="{TXT}" fill-rule="evenodd"/>
   </g></g>'''
 
@@ -103,8 +105,8 @@ def banner():
 
     body = f'''<polygon points="{pts([(0, 0), (W - 26, 0), (W, 26), (W, H), (26, H), (0, H - 26)])}" fill="{BG}" stroke="{LINE}"/>
   <polygon points="0,0 20,0 0,20" fill="{RED}"/>
-  <polygon points="{W},{H} {W - 20},{H} {W},{H - 20}" fill="{CYAN}"/>
-  <path d="M{W - 26},0 L{W},26 M0,{H - 26} L26,{H}" stroke="{VIO}" stroke-width="4"/>
+  <polygon points="{W},{H} {W - 20},{H} {W},{H - 20}" fill="{BLUE}"/>
+  <path d="M{W - 26},0 L{W},26 M0,{H - 26} L26,{H}" stroke="{DIM}" stroke-width="2"/>
   <text x="{X}" y="34" font-size="10" fill="{DIM}" letter-spacing="2">// PROFILE.README</text>
   <rect class="bk" x="{X - 14}" y="27" width="7" height="7" fill="{RED}"/>
   <text x="794" y="34" font-size="10" fill="{DIM}" letter-spacing="2" text-anchor="end">BUILD 2026.12</text>
@@ -113,7 +115,7 @@ def banner():
   <path transform="translate({X + 5},{Y + 5})" d="{path}" fill="{RED}" fill-rule="evenodd"/>
   <path transform="translate({X},{Y})" d="{path}" fill="{TXT}" fill-rule="evenodd"/>
   <polygon points="{pts([(fr_x, Y), (fr_x + 34, Y), (fr_x + 34, Y + 16), (fr_x + 28, Y + 22), (fr_x, Y + 22)])}" fill="{RED}"/>
-  <text x="{fr_x + 16}" y="{Y + 16}" font-size="12" font-weight="700" fill="{BG}" text-anchor="middle">FR</text>
+  <text x="{fr_x + 16}" y="{Y + 16}" font-size="12" font-weight="700" fill="{TXT}" text-anchor="middle">FR</text>
   {band("c1", 14, 12, "ga")}
   {band("c2", 52, 9, "gb")}
   <text x="{X}" y="188" font-size="13" letter-spacing="2.5" font-weight="700">{tagline}</text>
@@ -129,10 +131,10 @@ def header(num, title):
     line_x = tx + len(title) * 15 + 18
     ticks = "".join(f'<path d="M{x},20 V28" stroke="{LINE}"/>' for x in range(line_x + 32, 820, 32))
     body = f'''<polygon points="0,8 50,8 42,40 0,40" fill="{RED}"/>
-  <text x="21" y="30" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle">{num}</text>
+  <text x="21" y="30" font-size="15" font-weight="700" fill="{TXT}" text-anchor="middle">{num}</text>
   <text x="{tx}" y="31" font-size="18" font-weight="700" fill="{TXT}" letter-spacing="4">{title}</text>
   <path d="M{line_x},24 H826" stroke="{LINE}"/>{ticks}
-  <polygon points="830,17 846,24 830,31" fill="{VIO}"/>'''
+  <polygon points="830,17 846,24 830,31" fill="{BLUE}"/>'''
     return svg(W, H, body, f"{num} {title}")
 
 
@@ -180,17 +182,19 @@ def focus():
             bar = [(x0, 0), (x1, 0), (x1, 5), (x0, 5)]
         return f'''<polygon points="{pts(shape)}" fill="{PANEL}" stroke="{LINE}"/>
   <polygon points="{pts(bar)}" fill="{color}"/>
-  <text x="{x0 + 26}" y="38" font-size="13" font-weight="700" fill="{color}" letter-spacing="3">{name}</text>
+  <text x="{x0 + 26}" y="38" font-size="13" font-weight="700" fill="{TINT[color]}" letter-spacing="3">{name}</text>
   <text x="{x1 - 22}" y="38" font-size="10" fill="{DIM}" text-anchor="end">{idx}</text>
   <path d="M{x0 + 26},52 H{x1 - 22}" stroke="{LINE}"/>
   {targets(x0, groups, color)}'''
 
     by = PH - 16
-    bridge = [(272, by), (590, by), (578, by + 38), (260, by + 38)]
+    left = [(272, by), (434, by), (416, by + 38), (260, by + 38)]
+    right = [(434, by), (590, by), (578, by + 38), (416, by + 38)]
     body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", OFFENSIVE_TARGETS, True)}
-  {panel(*R, CYAN, "REVERSE", "0x02", REVERSE_TARGETS, False)}
-  <polygon points="{pts(bridge)}" fill="{VIO}"/>
-  <text x="425" y="{by + 24}" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
+  {panel(*R, BLUE, "REVERSE", "0x02", REVERSE_TARGETS, False)}
+  <polygon points="{pts(left)}" fill="{RED}"/>
+  <polygon points="{pts(right)}" fill="{BLUE}"/>
+  <text x="425" y="{by + 24}" font-size="15" font-weight="700" fill="{TXT}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
     return svg(W, H, body, focus_alt())
 
 
@@ -200,13 +204,13 @@ def focus_alt():
 
 
 # ── Loadout ────────────────────────────────────────────────────────────────
-# Couleurs : cyan = reverse, rouge = offensif, violet = commun (même logique que FOCUS)
+# Couleurs : bleu = reverse, rouge = offensif, neutre = commun (même logique que FOCUS)
 LOADOUT = [
-    ("LANG", VIO, ["C", "C++", "Python", "Bash", "Perl"]),
-    ("DEBUG", CYAN, ["GDB", "Ghidra"]),
-    ("DECOMP", CYAN, ["jadx", "ilspycmd", "unluac", "unpyc"]),
+    ("LANG", NEUT, ["C", "C++", "Python", "Bash", "Perl"]),
+    ("DEBUG", BLUE, ["GDB", "Ghidra"]),
+    ("DECOMP", BLUE, ["jadx", "ilspycmd", "unluac", "unpyc"]),
     ("EXPLOIT", RED, ["pwntools", "ROPgadget", "Z3"]),
-    ("ENV", VIO, ["Linux"]),
+    ("ENV", NEUT, ["Linux"]),
 ]
 
 
@@ -238,10 +242,10 @@ def rootme():
     W, H = 360, 56
     body = f'''<polygon points="{pts([(0, 0), (W - 16, 0), (W, 16), (W, H), (16, H), (0, H - 16)])}" fill="{PANEL}" stroke="{LINE}"/>
   <polygon points="0,0 56,0 56,{H} 16,{H} 0,{H - 16}" fill="{RED}"/>
-  <polygon points="22,18 38,28 22,38" fill="{BG}"/>
+  <polygon points="22,18 38,28 22,38" fill="{TXT}"/>
   <text x="74" y="25" font-size="10" fill="{DIM}" letter-spacing="2">ROOT-ME</text>
   <text x="74" y="43" font-size="15" font-weight="700" fill="{TXT}">root-me.org/CyberOne</text>
-  <path d="M{W - 16},0 L{W},16" stroke="{CYAN}" stroke-width="4"/>'''
+  <path d="M{W - 16},0 L{W},16" stroke="{BLUE}" stroke-width="3"/>'''
     return svg(W, H, body, "Root-Me: CyberOne")
 
 

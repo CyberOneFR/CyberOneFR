@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="850" height="48" viewBox="0 0 850 48" role="img" aria-label="03 PLATFORM">
 <style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}</style>
-<polygon points="0,8 50,8 42,40 0,40" fill="#ff2a55"/>
-  <text x="21" y="30" font-size="15" font-weight="700" fill="#0b0b10" text-anchor="middle">03</text>
-  <text x="64" y="31" font-size="18" font-weight="700" fill="#e9edf2" letter-spacing="4">PLATFORM</text>
-  <path d="M202,24 H826" stroke="#2a2a3a"/><path d="M234,20 V28" stroke="#2a2a3a"/><path d="M266,20 V28" stroke="#2a2a3a"/><path d="M298,20 V28" stroke="#2a2a3a"/><path d="M330,20 V28" stroke="#2a2a3a"/><path d="M362,20 V28" stroke="#2a2a3a"/><path d="M394,20 V28" stroke="#2a2a3a"/><path d="M426,20 V28" stroke="#2a2a3a"/><path d="M458,20 V28" stroke="#2a2a3a"/><path d="M490,20 V28" stroke="#2a2a3a"/><path d="M522,20 V28" stroke="#2a2a3a"/><path d="M554,20 V28" stroke="#2a2a3a"/><path d="M586,20 V28" stroke="#2a2a3a"/><path d="M618,20 V28" stroke="#2a2a3a"/><path d="M650,20 V28" stroke="#2a2a3a"/><path d="M682,20 V28" stroke="#2a2a3a"/><path d="M714,20 V28" stroke="#2a2a3a"/><path d="M746,20 V28" stroke="#2a2a3a"/><path d="M778,20 V28" stroke="#2a2a3a"/><path d="M810,20 V28" stroke="#2a2a3a"/>
-  <polygon points="830,17 846,24 830,31" fill="#b026ff"/>
+<polygon points="0,8 50,8 42,40 0,40" fill="#a3223a"/>
+  <text x="21" y="30" font-size="15" font-weight="700" fill="#c3c7d1" text-anchor="middle">03</text>
+  <text x="64" y="31" font-size="18" font-weight="700" fill="#c3c7d1" letter-spacing="4">PLATFORM</text>
+  <path d="M202,24 H826" stroke="#1a1b23"/><path d="M234,20 V28" stroke="#1a1b23"/><path d="M266,20 V28" stroke="#1a1b23"/><path d="M298,20 V28" stroke="#1a1b23"/><path d="M330,20 V28" stroke="#1a1b23"/><path d="M362,20 V28" stroke="#1a1b23"/><path d="M394,20 V28" stroke="#1a1b23"/><path d="M426,20 V28" stroke="#1a1b23"/><path d="M458,20 V28" stroke="#1a1b23"/><path d="M490,20 V28" stroke="#1a1b23"/><path d="M522,20 V28" stroke="#1a1b23"/><path d="M554,20 V28" stroke="#1a1b23"/><path d="M586,20 V28" stroke="#1a1b23"/><path d="M618,20 V28" stroke="#1a1b23"/><path d="M650,20 V28" stroke="#1a1b23"/><path d="M682,20 V28" stroke="#1a1b23"/><path d="M714,20 V28" stroke="#1a1b23"/><path d="M746,20 V28" stroke="#1a1b23"/><path d="M778,20 V28" stroke="#1a1b23"/><path d="M810,20 V28" stroke="#1a1b23"/>
+  <polygon points="830,17 846,24 830,31" fill="#2a4a96"/>
 </svg>

@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="360" height="56" viewBox="0 0 360 56" role="img" aria-label="Root-Me: CyberOne">
 <style>text{font-family:'JetBrains Mono','Fira Code','Cascadia Code',Consolas,'DejaVu Sans Mono',monospace}</style>
-<polygon points="0,0 344,0 360,16 360,56 16,56 0,40" fill="#11111a" stroke="#2a2a3a"/>
-  <polygon points="0,0 56,0 56,56 16,56 0,40" fill="#ff2a55"/>
-  <polygon points="22,18 38,28 22,38" fill="#0b0b10"/>
-  <text x="74" y="25" font-size="10" fill="#6e7390" letter-spacing="2">ROOT-ME</text>
-  <text x="74" y="43" font-size="15" font-weight="700" fill="#e9edf2">root-me.org/CyberOne</text>
-  <path d="M344,0 L360,16" stroke="#00e5ff" stroke-width="4"/>
+<polygon points="0,0 344,0 360,16 360,56 16,56 0,40" fill="#0a0a0e" stroke="#1a1b23"/>
+  <polygon points="0,0 56,0 56,56 16,56 0,40" fill="#a3223a"/>
+  <polygon points="22,18 38,28 22,38" fill="#c3c7d1"/>
+  <text x="74" y="25" font-size="10" fill="#4c5062" letter-spacing="2">ROOT-ME</text>
+  <text x="74" y="43" font-size="15" font-weight="700" fill="#c3c7d1">root-me.org/CyberOne</text>
+  <path d="M344,0 L360,16" stroke="#2a4a96" stroke-width="3"/>
 </svg>
