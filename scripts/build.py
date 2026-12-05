@@ -141,12 +141,11 @@ REVERSE_TARGETS = [
     ("FORMAT", ["ELF", "PE", "APK"]),
     ("ARCH", ["x86-64", "ARM", "MIPS"]),
     ("ENGINE", ["Unity Mono", "Unity IL2CPP", "Godot"]),
-    ("BYPASS", ["Nanomites", "Keygen"]),
 ]
 
 
 def focus():
-    W, H, PH = 850, 224, 198
+    W, H, PH = 850, 194, 168
     L, R = (0, 300), (330, 850)
 
     def targets(x0):
@@ -180,11 +179,11 @@ def focus():
 
     privesc = (f'<rect x="26" y="76" width="8" height="8" fill="{RED}"/>'
                f'<text x="46" y="85" font-size="16" fill="{TXT}">Privilege escalation</text>')
-    bridge = [(162, 182), (480, 182), (468, 220), (150, 220)]
+    bridge = [(162, 152), (480, 152), (468, 190), (150, 190)]
     body = f'''{panel(*L, RED, "OFFENSIVE", "0x01", privesc, True)}
   {panel(*R, CYAN, "REVERSE", "0x02", targets(R[0]), False)}
   <polygon points="{pts(bridge)}" fill="{VIO}"/>
-  <text x="315" y="206" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
+  <text x="315" y="176" font-size="15" font-weight="700" fill="{BG}" text-anchor="middle" letter-spacing="3">BINARY EXPLOITATION</text>'''
     rev = "; ".join(f"{k}: {', '.join(v)}" for k, v in REVERSE_TARGETS)
     return svg(W, H, body, f"Focus: Offensive (privilege escalation), Reverse ({rev}), both: binary exploitation")
 
@@ -237,7 +236,7 @@ if __name__ == "__main__":
         "focus.svg": focus(),
         "h-loadout.svg": header("02", "LOADOUT"),
         "loadout.svg": loadout(),
-        "h-contact.svg": header("03", "CONTACT"),
+        "h-platform.svg": header("03", "PLATFORM"),
         "rootme.svg": rootme(),
     }
     for name, content in files.items():
